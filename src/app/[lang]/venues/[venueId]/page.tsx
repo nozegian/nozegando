@@ -4,13 +4,15 @@ import { PageFrame, PageLoading } from "@/components/PageFrame";
 import { buttonClass, Field, inputClass, Notice, PageShell, secondaryButtonClass } from "@/components/ui";
 import { requireUser } from "@/lib/page";
 import { formatNight, requestTime, splitByNow } from "@/lib/time";
-import { getOwnedVenue } from "@/lib/venues";
+import { getManagedVenue } from "@/lib/venues";
+import { ListingForm } from "@/components/ListingForm";
+import { deleteListing, setListingVisibility, updateListing } from "../../admin/actions";
 import { linkPromoter, updatePromoterLink } from "./actions";
 
 async function VenueContent({ params, searchParams }: PageProps<"/[lang]/venues/[venueId]">) {
   const { venueId } = await params;
   const { lang, t, supabase, user } = await requireUser(params, `/venues/${venueId}`);
-  const venue = await getOwnedVenue(supabase, user.id, venueId);
+  const { venue, role } = await getManagedVenue(supabase, user.id, venueId);
   const query = await searchParams;
   const p = t.venuePanel;
 
@@ -27,14 +29,21 @@ async function VenueContent({ params, searchParams }: PageProps<"/[lang]/venues/
       .order("created_at"),
   ]);
 
+  const l = t.listingForm;
+  const back =
+    role === "admin" ? { href: `/${lang}/admin`, label: p.backAdmin }
+    : role === "promoter" ? { href: `/${lang}/pr`, label: p.backPr }
+    : { href: `/${lang}/account`, label: p.back };
+
   const { upcoming, past: allPast } = splitByNow(events ?? [], await requestTime());
   const past = allPast.slice(0, 10);
 
   return (
     <PageShell title={venue.name}>
-      <Link href={`/${lang}/account`} className="text-sm text-muted hover:text-ink">← {p.back}</Link>
-      {venue.status === "pending" && <Notice tone="ok">{p.pendingNotice}</Notice>}
-      {venue.status === "rejected" && <Notice tone="error">{p.rejectedNotice}</Notice>}
+      <Link href={back.href} className="text-sm text-muted hover:text-ink">← {back.label}</Link>
+      {venue.owner_id === null && <Notice tone="ok">{p.managedNotice}</Notice>}
+      {role === "owner" && venue.status === "pending" && <Notice tone="ok">{p.pendingNotice}</Notice>}
+      {role === "owner" && venue.status === "rejected" && <Notice tone="error">{p.rejectedNotice}</Notice>}
       {query.updated && <Notice tone="ok">{p.updated}</Notice>}
 
       <section className="space-y-4">
@@ -79,6 +88,7 @@ async function VenueContent({ params, searchParams }: PageProps<"/[lang]/venues/
         )}
       </section>
 
+      {role !== "promoter" && (
       <section id="promoters" className="scroll-mt-8 space-y-4 border-t border-line pt-8">
         <h2 className="text-xl font-semibold">{p.promoters}</h2>
         {query.linked && <Notice tone="ok">{p.linked}</Notice>}
@@ -115,6 +125,33 @@ async function VenueContent({ params, searchParams }: PageProps<"/[lang]/venues/
           <button type="submit" className={secondaryButtonClass}>{p.add}</button>
         </form>
       </section>
+      )}
+
+      {role === "admin" && (
+        <section id="listing" className="scroll-mt-8 space-y-6 border-t border-line pt-8">
+          <h2 className="text-xl font-semibold">{l.title}</h2>
+          {(query.saved || query.created) && <Notice tone="ok">{query.created ? t.admin.venueAdded : l.saved}</Notice>}
+          {query.error === "name" && <Notice tone="error">{l.errorName}</Notice>}
+          {query.error === "save" && <Notice tone="error">{l.errorSave}</Notice>}
+          <ListingForm action={updateListing.bind(null, lang, venue.id)} t={t} venue={venue} />
+
+          <form action={setListingVisibility.bind(null, lang, venue.id)} className="space-y-3 rounded-2xl border border-line bg-night-soft p-5">
+            <h3 className="font-semibold">{l.visibility}</h3>
+            <p className="text-sm text-muted">{venue.status === "approved" ? l.visibleNow : l.hiddenNow}</p>
+            <input type="hidden" name="visible" value={venue.status === "approved" ? "0" : "1"} />
+            <button type="submit" className={secondaryButtonClass}>{venue.status === "approved" ? l.hide : l.show}</button>
+          </form>
+
+          <form action={deleteListing.bind(null, lang, venue.id)} className="space-y-3 rounded-2xl border border-red-500/40 p-5">
+            <h3 className="font-semibold">{l.deleteTitle}</h3>
+            <p className="text-sm text-muted">{l.deleteHelp}</p>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="confirm" value="1" required /> {l.deleteConfirm}
+            </label>
+            <button type="submit" className={secondaryButtonClass}>{l.delete}</button>
+          </form>
+        </section>
+      )}
     </PageShell>
   );
 }

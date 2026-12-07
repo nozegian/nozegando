@@ -145,7 +145,20 @@
     "owner": "Titular",
     "phone": "Teléfono",
     "district": "Zona",
-    "done": "Actualizado."
+    "done": "Actualizado.",
+    "venues": "Discotecas",
+    "venuesHelp": "Todas las discotecas de la app. Las gestionadas por Nozegando las cargáis tú y los RRPP vinculados hasta que el local se registre.",
+    "visible": "Visible",
+    "hidden": "Oculta",
+    "pendingStatus": "Pendiente",
+    "managed": "Gestionada por Nozegando",
+    "owned": "Gestionada por el local",
+    "manage": "Gestionar",
+    "addVenue": "Añadir discoteca",
+    "venueAdded": "Discoteca añadida.",
+    "unassigned": "Solicitudes generales sin RRPP",
+    "unassignedHelp": "Discotecas sin RRPP activos: estas solicitudes las respondes tú.",
+    "noUnassigned": "Ninguna solicitud pendiente."
   },
   "genres": {
     "reggaeton": "Reguetón",
@@ -185,7 +198,10 @@
     "notApproved": "aún no aprobado",
     "errorCode": "Código de RRPP no válido o ya vinculado.",
     "linked": "RRPP vinculado.",
-    "updated": "Actualizado."
+    "updated": "Actualizado.",
+    "backAdmin": "Panel de admin",
+    "backPr": "Panel RRPP",
+    "managedNotice": "Esta ficha la gestiona Nozegando: tú y los RRPP vinculados podéis cargar fiestas y mesas hasta que la discoteca se registre."
   },
   "eventForm": {
     "newTitle": "Nueva fiesta",
@@ -262,6 +278,52 @@
       "accepted": "Alternativa aceptada",
       "cancelled": "Cancelada",
       "expired": "Caducada"
+    },
+    "managedVenues": "Discotecas que gestionas",
+    "managedVenuesHelp": "Estas discotecas aún no se han registrado: puedes cargar sus fiestas y mesas.",
+    "inquiries": "Solicitudes generales",
+    "inquiriesHelp": "El cliente pide mesa para una fecha sin fiesta cargada: responde con una oferta.",
+    "noInquiries": "Ninguna solicitud general pendiente.",
+    "budget": "Presupuesto",
+    "noBudget": "no indicado",
+    "offer": "Enviar oferta",
+    "offerMessage": "Oferta (mesa, qué incluye, condiciones)",
+    "offerPrice": "Precio total en € (opcional)",
+    "rejectInquiry": "No disponible",
+    "acceptedInquiries": "Ofertas aceptadas",
+    "inquiryStatus": {
+      "pending": "Pendiente",
+      "offered": "Oferta enviada",
+      "accepted": "Oferta aceptada",
+      "rejected": "Rechazada",
+      "cancelled": "Cancelada",
+      "expired": "Caducada"
     }
+  },
+  "listingForm": {
+    "title": "Ficha de la discoteca",
+    "name": "Nombre",
+    "address": "Dirección",
+    "district": "Zona",
+    "genres": "Música",
+    "descriptionEs": "Descripción en español",
+    "descriptionIt": "Descripción en italiano",
+    "descriptionEn": "Descripción en inglés",
+    "website": "Web",
+    "instagram": "Instagram",
+    "save": "Guardar ficha",
+    "create": "Añadir discoteca",
+    "saved": "Ficha guardada.",
+    "errorName": "Escribe el nombre de la discoteca.",
+    "errorSave": "No se ha podido guardar. Inténtalo de nuevo.",
+    "visibility": "Visibilidad",
+    "visibleNow": "La discoteca es visible para los usuarios.",
+    "hiddenNow": "La discoteca está oculta: los usuarios no la ven.",
+    "show": "Mostrar a los usuarios",
+    "hide": "Ocultar a los usuarios",
+    "deleteTitle": "Eliminar discoteca",
+    "deleteHelp": "Se borran también sus fiestas, mesas y solicitudes. No se puede deshacer.",
+    "deleteConfirm": "Confirmo que quiero eliminarla",
+    "delete": "Eliminar"
   }
 }

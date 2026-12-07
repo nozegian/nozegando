@@ -4,8 +4,9 @@ import { PageFrame, PageLoading } from "@/components/PageFrame";
 import { buttonClass, Field, inputClass, Notice, PageShell, secondaryButtonClass } from "@/components/ui";
 import { formatEuros } from "@/lib/money";
 import { requireUser } from "@/lib/page";
-import { formatNight, formatTime, requestTime, splitByNow } from "@/lib/time";
-import { respondToRequest } from "./actions";
+import { formatDay, formatNight, formatTime, madridToday, requestTime, splitByNow } from "@/lib/time";
+import { INQUIRY_FIELDS, InquiryCard, whatsappLink } from "@/components/InquiryCard";
+import { respondToInquiry, respondToRequest } from "./actions";
 
 const BOOKING_FIELDS = `
   id, status, guests, arrival_time, contact_name, contact_phone, notes, expires_at, created_at, promoter_message,
@@ -14,7 +15,6 @@ const BOOKING_FIELDS = `
   alternative:table_types!booking_requests_alternative_table_type_id_fkey(name, price_cents)
 `;
 
-const whatsappLink = (phone: string) => `https://wa.me/${phone.replace(/[^\d]/g, "")}`;
 
 async function PromoterContent({ params, searchParams }: PageProps<"/[lang]/pr">) {
   const { lang, t, supabase, user } = await requireUser(params, "/pr");
@@ -43,12 +43,28 @@ async function PromoterContent({ params, searchParams }: PageProps<"/[lang]/pr">
     );
   }
 
-  const { data: requests } = await supabase
-    .from("booking_requests")
-    .select(BOOKING_FIELDS)
-    .eq("promoter_id", promoter.id)
-    .order("created_at", { ascending: false })
-    .limit(200);
+  const [{ data: requests }, { data: inquiries }, { data: links }] = await Promise.all([
+    supabase
+      .from("booking_requests")
+      .select(BOOKING_FIELDS)
+      .eq("promoter_id", promoter.id)
+      .order("created_at", { ascending: false })
+      .limit(200),
+    supabase
+      .from("table_inquiries")
+      .select(INQUIRY_FIELDS)
+      .eq("promoter_id", promoter.id)
+      .in("status", ["pending", "accepted"])
+      .order("night_date")
+      .limit(200),
+    supabase
+      .from("venue_promoters")
+      .select("venue:venues(id, name, owner_id)")
+      .eq("promoter_id", promoter.id)
+      .eq("active", true),
+  ]);
+  // Clubs that have not signed up yet: this promoter may add their nights and tables.
+  const managedVenues = (links ?? []).flatMap((l) => (l.venue && l.venue.owner_id === null ? [l.venue] : []));
   const all = (requests ?? []).filter((r) => r.event && r.table);
   const now = await requestTime();
 
@@ -80,6 +96,11 @@ async function PromoterContent({ params, searchParams }: PageProps<"/[lang]/pr">
   const shown = new Set([...incoming.map((r) => r.id), ...bookedUpcoming.map((r) => r.id)]);
   const history = all.filter((r) => !shown.has(r.id)).slice(0, 20);
   const respond = respondToRequest.bind(null, lang);
+  const today = madridToday(now);
+  const openInquiries = (inquiries ?? []).filter(
+    (r) => r.status === "pending" && r.expires_at && Date.parse(r.expires_at) > now,
+  );
+  const acceptedInquiries = (inquiries ?? []).filter((r) => r.status === "accepted" && r.night_date >= today);
 
   return (
     <PageShell title={p.title}>
@@ -144,6 +165,34 @@ async function PromoterContent({ params, searchParams }: PageProps<"/[lang]/pr">
         })}
       </section>
 
+      <section id="inquiries" className="scroll-mt-8 space-y-4 border-t border-line pt-8">
+        <h2 className="text-xl font-semibold">{p.inquiries}</h2>
+        <p className="text-sm text-muted">{p.inquiriesHelp}</p>
+        {openInquiries.length === 0 && <p className="text-muted">{p.noInquiries}</p>}
+        {openInquiries.map((r) => (
+          <InquiryCard key={r.id} inquiry={r} action={respondToInquiry.bind(null, lang, "pr")} lang={lang} t={t} />
+        ))}
+        {acceptedInquiries.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="font-medium">{p.acceptedInquiries}</h3>
+            <ul className="divide-y divide-line rounded-xl border border-line">
+              {acceptedInquiries.map((r) => (
+                <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+                  <span>
+                    {formatDay(r.night_date, lang)} · {r.venue?.name} · <span className="font-medium">{r.contact_name}</span> ·{" "}
+                    {r.guests} {p.guests}
+                    {r.offer_price_cents != null && ` · ${formatEuros(r.offer_price_cents, lang)}`}
+                  </span>
+                  <a href={whatsappLink(r.contact_phone)} className="text-muted underline" target="_blank" rel="noreferrer">
+                    {r.contact_phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
       <section className="space-y-4 border-t border-line pt-8">
         <h2 className="text-xl font-semibold">{p.confirmed}</h2>
         {byNight.size === 0 && <p className="text-muted">{p.noConfirmed}</p>}
@@ -169,6 +218,20 @@ async function PromoterContent({ params, searchParams }: PageProps<"/[lang]/pr">
           </div>
         ))}
       </section>
+
+      {managedVenues.length > 0 && (
+        <section className="space-y-3 border-t border-line pt-8">
+          <h2 className="text-xl font-semibold">{p.managedVenues}</h2>
+          <p className="text-sm text-muted">{p.managedVenuesHelp}</p>
+          <ul className="flex flex-wrap gap-2">
+            {managedVenues.map((v) => (
+              <li key={v.id}>
+                <Link href={`/${lang}/venues/${v.id}`} className={`${secondaryButtonClass} text-sm`}>{v.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {history.length > 0 && (
         <details className="border-t border-line pt-8">

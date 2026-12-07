@@ -1,6 +1,6 @@
 import { buttonClass, Field, inputClass } from "@/components/ui";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { GENRES } from "@/lib/genres";
+import { GenrePicker } from "@/components/GenrePicker";
 import type { Tables } from "@/lib/supabase/database.types";
 import { dateToMadrid } from "@/lib/time";
 
@@ -35,25 +35,7 @@ export function NightForm({
         </Field>
       </div>
       <p className="-mt-2 text-sm text-muted">{f.endHelp}</p>
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">{f.genres}</legend>
-        <div className="flex flex-wrap gap-2">
-          {GENRES.map((genre) => (
-            <label key={genre} className="cursor-pointer">
-              <input
-                type="checkbox"
-                name="genres"
-                value={genre}
-                defaultChecked={night?.genres.includes(genre)}
-                className="peer sr-only"
-              />
-              <span className="inline-block rounded-full border border-line px-3 py-1.5 text-sm text-muted peer-checked:border-accent peer-checked:bg-accent/15 peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
-                {t.genres[genre]}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <GenrePicker t={t} legend={f.genres} selected={night?.genres} />
       <Field label={f.lineup}>
         <input name="lineup" maxLength={300} defaultValue={night?.lineup ?? ""} className={inputClass} />
       </Field>

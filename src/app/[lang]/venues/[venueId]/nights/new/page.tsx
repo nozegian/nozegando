@@ -4,13 +4,13 @@ import { NightForm } from "@/components/NightForm";
 import { PageFrame, PageLoading } from "@/components/PageFrame";
 import { Notice, PageShell } from "@/components/ui";
 import { requireUser } from "@/lib/page";
-import { getOwnedVenue } from "@/lib/venues";
+import { getManagedVenue } from "@/lib/venues";
 import { createNight } from "../actions";
 
 async function NewNightContent({ params, searchParams }: PageProps<"/[lang]/venues/[venueId]/nights/new">) {
   const { venueId } = await params;
   const { lang, t, supabase, user } = await requireUser(params, `/venues/${venueId}/nights/new`);
-  const venue = await getOwnedVenue(supabase, user.id, venueId);
+  const { venue } = await getManagedVenue(supabase, user.id, venueId);
   const { error } = await searchParams;
 
   return (

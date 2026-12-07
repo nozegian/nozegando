@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { Notice, PageShell, secondaryButtonClass } from "@/components/ui";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { requireUser } from "@/lib/page";
-import { setApproval } from "./actions";
+import Link from "next/link";
+import { INQUIRY_FIELDS, InquiryCard } from "@/components/InquiryCard";
+import { ListingForm } from "@/components/ListingForm";
+import { requestTime } from "@/lib/time";
+import { respondToInquiry } from "../pr/actions";
+import { createListing, setApproval } from "./actions";
 
 function Decision({ action, kind, id, t }: { action: (form: FormData) => Promise<void>; kind: string; id: string; t: Dictionary }) {
   return (
@@ -27,7 +32,7 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
   if (!me?.is_admin) notFound();
   const query = await searchParams;
 
-  const [{ data: venues }, { data: promoters }] = await Promise.all([
+  const [{ data: venues }, { data: promoters }, { data: allVenues }, { data: unassigned }] = await Promise.all([
     supabase
       .from("venues")
       .select("id, name, district, address, owner:profiles(full_name, phone)")
@@ -38,12 +43,32 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
       .select("id, display_name, phone")
       .eq("status", "pending")
       .order("created_at"),
+    supabase.from("venues").select("id, name, district, status, owner_id").order("name"),
+    supabase
+      .from("table_inquiries")
+      .select(INQUIRY_FIELDS)
+      .is("promoter_id", null)
+      .eq("status", "pending")
+      .order("expires_at"),
   ]);
+  const now = await requestTime();
+  const openUnassigned = (unassigned ?? []).filter((r) => r.expires_at && Date.parse(r.expires_at) > now);
+  const statusLabel = { approved: t.admin.visible, rejected: t.admin.hidden, pending: t.admin.pendingStatus };
   const action = setApproval.bind(null, lang);
 
   return (
       <PageShell title={t.admin.title}>
         {query.done && <Notice tone="ok">{t.admin.done}</Notice>}
+        {query.error && <Notice tone="error">{query.error === "name" ? t.listingForm.errorName : t.listingForm.errorSave}</Notice>}
+
+        <section id="inquiries" className="scroll-mt-8 space-y-3">
+          <h2 className="text-xl font-semibold">{t.admin.unassigned}</h2>
+          <p className="text-sm text-muted">{t.admin.unassignedHelp}</p>
+          {openUnassigned.length === 0 && <p className="text-muted">{t.admin.noUnassigned}</p>}
+          {openUnassigned.map((r) => (
+            <InquiryCard key={r.id} inquiry={r} action={respondToInquiry.bind(null, lang, "admin")} lang={lang} t={t} />
+          ))}
+        </section>
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">{t.admin.pendingVenues}</h2>
@@ -72,6 +97,36 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
               <Decision action={action} kind="promoters" id={promoter.id} t={t} />
             </article>
           ))}
+        </section>
+
+        <section className="space-y-3 border-t border-line pt-8">
+          <h2 className="text-xl font-semibold">{t.admin.venues} ({allVenues?.length ?? 0})</h2>
+          <p className="text-sm text-muted">{t.admin.venuesHelp}</p>
+          <ul className="divide-y divide-line rounded-xl border border-line">
+            {allVenues?.map((venue) => (
+              <li key={venue.id}>
+                <Link
+                  href={`/${lang}/venues/${venue.id}`}
+                  className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-night-soft"
+                >
+                  <span>
+                    <span className="block font-medium">{venue.name}</span>
+                    <span className="block text-sm text-muted">
+                      {[venue.district, venue.owner_id ? t.admin.owned : t.admin.managed].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                  <span className={`shrink-0 text-sm ${venue.status === "approved" ? "text-accent" : "text-muted"}`}>
+                    {statusLabel[venue.status]}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="add" className="scroll-mt-8 space-y-4 border-t border-line pt-8">
+          <h2 className="text-xl font-semibold">{t.admin.addVenue}</h2>
+          <ListingForm action={createListing.bind(null, lang)} t={t} />
         </section>
       </PageShell>
   );

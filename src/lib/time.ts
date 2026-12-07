@@ -93,3 +93,16 @@ export function splitByNow<T extends { ends_at: string }>(nights: T[], now: numb
     past: nights.filter((n) => Date.parse(n.ends_at) <= now).reverse(),
   };
 }
+
+/** "2026-12-12" (a Madrid calendar date) → e.g. "sáb 12 dic" in the page language. */
+export function formatDay(date: string, lang: string) {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Intl.DateTimeFormat(lang, { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(
+    new Date(Date.UTC(y, m - 1, d)),
+  );
+}
+
+/** Today's date in Madrid as "YYYY-MM-DD". */
+export function madridToday(now: number) {
+  return dateToMadrid(new Date(now).toISOString()).date;
+}

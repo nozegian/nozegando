@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { eurosToCents } from "@/lib/money";
 import { checkLocale, str } from "@/lib/page";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,4 +23,26 @@ export async function respondToRequest(langArg: string, form: FormData) {
     redirect(`/${lang}/pr?error=1`);
   }
   redirect(`/${lang}/pr?done=1`);
+}
+
+/** Promoter (or admin) answers a general table request: an offer, or "not available". */
+export async function respondToInquiry(langArg: string, from: "pr" | "admin", form: FormData) {
+  const lang = checkLocale(langArg);
+  const back = `/${lang}/${from === "admin" ? "admin" : "pr"}`;
+  const action = str(form, "action");
+  if (action !== "offer" && action !== "reject") redirect(back);
+
+  const price = action === "offer" && str(form, "price") ? eurosToCents(str(form, "price")) : null;
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("respond_to_inquiry", {
+    inquiry_id: str(form, "inquiry_id"),
+    action,
+    message: str(form, "message") || undefined,
+    price_cents: price ?? undefined,
+  });
+  if (error) {
+    console.error("respond_to_inquiry failed", error.message);
+    redirect(`${back}?error=1#inquiries`);
+  }
+  redirect(`${back}?done=1#inquiries`);
 }

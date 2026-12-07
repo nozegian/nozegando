@@ -145,7 +145,20 @@
     "owner": "Owner",
     "phone": "Phone",
     "district": "Area",
-    "done": "Updated."
+    "done": "Updated.",
+    "venues": "Clubs",
+    "venuesHelp": "Every club in the app. You and the linked promoters manage the Nozegando listings until the club signs up.",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "pendingStatus": "Pending",
+    "managed": "Managed by Nozegando",
+    "owned": "Managed by the club",
+    "manage": "Manage",
+    "addVenue": "Add a club",
+    "venueAdded": "Club added.",
+    "unassigned": "General requests with no promoter",
+    "unassignedHelp": "Clubs with no active promoter: you answer these requests.",
+    "noUnassigned": "No requests waiting."
   },
   "genres": {
     "reggaeton": "Reggaeton",
@@ -185,7 +198,10 @@
     "notApproved": "not approved yet",
     "errorCode": "Invalid promoter code, or already linked.",
     "linked": "Promoter linked.",
-    "updated": "Updated."
+    "updated": "Updated.",
+    "backAdmin": "Admin panel",
+    "backPr": "Promoter panel",
+    "managedNotice": "Nozegando manages this listing: you and the linked promoters can add nights and tables until the club signs up."
   },
   "eventForm": {
     "newTitle": "New night",
@@ -262,6 +278,52 @@
       "accepted": "Alternative accepted",
       "cancelled": "Cancelled",
       "expired": "Expired"
+    },
+    "managedVenues": "Clubs you manage",
+    "managedVenuesHelp": "These clubs have not signed up yet: you can add their nights and tables.",
+    "inquiries": "General requests",
+    "inquiriesHelp": "The customer wants a table on a date with no night listed: answer with an offer.",
+    "noInquiries": "No general requests waiting.",
+    "budget": "Budget",
+    "noBudget": "not given",
+    "offer": "Send offer",
+    "offerMessage": "Offer (table, what's included, conditions)",
+    "offerPrice": "Total price in € (optional)",
+    "rejectInquiry": "Not available",
+    "acceptedInquiries": "Accepted offers",
+    "inquiryStatus": {
+      "pending": "Pending",
+      "offered": "Offer sent",
+      "accepted": "Offer accepted",
+      "rejected": "Declined",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
     }
+  },
+  "listingForm": {
+    "title": "Club details",
+    "name": "Name",
+    "address": "Address",
+    "district": "Area",
+    "genres": "Music",
+    "descriptionEs": "Description in Spanish",
+    "descriptionIt": "Description in Italian",
+    "descriptionEn": "Description in English",
+    "website": "Website",
+    "instagram": "Instagram",
+    "save": "Save details",
+    "create": "Add club",
+    "saved": "Details saved.",
+    "errorName": "Enter the club's name.",
+    "errorSave": "Could not save. Please try again.",
+    "visibility": "Visibility",
+    "visibleNow": "Users can see this club.",
+    "hiddenNow": "This club is hidden: users cannot see it.",
+    "show": "Show to users",
+    "hide": "Hide from users",
+    "deleteTitle": "Delete club",
+    "deleteHelp": "Its nights, tables and requests are deleted too. This cannot be undone.",
+    "deleteConfirm": "I confirm I want to delete it",
+    "delete": "Delete"
   }
 }

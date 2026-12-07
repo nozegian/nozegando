@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { formatEuros } from "@/lib/money";
 import { requireUser } from "@/lib/page";
 import type { Tables } from "@/lib/supabase/database.types";
-import { getOwnedEvent } from "@/lib/venues";
+import { getManagedEvent } from "@/lib/venues";
 import { addTable, deleteNight, setNightPublished, updateNight, updateTable } from "../actions";
 
 const euros = (cents: number) => (cents / 100).toString();
@@ -46,7 +46,7 @@ function TableFields({ t, table }: { t: Dictionary; table?: Tables<"table_types"
 async function NightContent({ params, searchParams }: PageProps<"/[lang]/venues/[venueId]/nights/[eventId]">) {
   const { venueId, eventId } = await params;
   const { lang, t, supabase, user } = await requireUser(params, `/venues/${venueId}/nights/${eventId}`);
-  const { venue, event } = await getOwnedEvent(supabase, user.id, venueId, eventId);
+  const { venue, event } = await getManagedEvent(supabase, user.id, venueId, eventId);
   const query = await searchParams;
   const f = t.eventForm;
 
