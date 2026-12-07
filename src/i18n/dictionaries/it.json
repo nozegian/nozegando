@@ -6,7 +6,11 @@
   "nav": {
     "howItWorks": "Come funziona",
     "forVenues": "Per discoteche e PR",
-    "language": "Lingua"
+    "language": "Lingua",
+    "login": "Accedi",
+    "account": "Il mio account",
+    "logout": "Esci",
+    "home": "Home"
   },
   "hero": {
     "eyebrow": "Madrid · tavoli e privé",
@@ -18,18 +22,39 @@
   "how": {
     "title": "Come funziona",
     "steps": [
-      { "title": "Chiedi in chat", "text": "«Sabato siamo in 6, 500 €, reggaeton». In italiano, spagnolo o inglese." },
-      { "title": "Scegli la serata", "text": "Ricevi fino a 3 proposte con tipo di tavolo, prezzo e consumazione minima." },
-      { "title": "Il PR conferma", "text": "La richiesta va direttamente al PR del locale. Ricevi la conferma sul telefono." }
+      {
+        "title": "Chiedi in chat",
+        "text": "«Sabato siamo in 6, 500 €, reggaeton». In italiano, spagnolo o inglese."
+      },
+      {
+        "title": "Scegli la serata",
+        "text": "Ricevi fino a 3 proposte con tipo di tavolo, prezzo e consumazione minima."
+      },
+      {
+        "title": "Il PR conferma",
+        "text": "La richiesta va direttamente al PR del locale. Ricevi la conferma sul telefono."
+      }
     ]
   },
   "features": {
     "title": "Perché è diverso",
     "items": [
-      { "title": "Veloce", "text": "Niente siti lenti né dieci chat WhatsApp: una sola conversazione." },
-      { "title": "Prezzi chiari", "text": "Prezzo del tavolo e consumazione minima prima di prenotare." },
-      { "title": "Serate vere", "text": "Le serate le pubblicano le discoteche stesse, con i tavoli che hanno davvero." },
-      { "title": "Tre lingue", "text": "Pensata per chi vive a Madrid, per gli Erasmus e per chi è di passaggio." }
+      {
+        "title": "Veloce",
+        "text": "Niente siti lenti né dieci chat WhatsApp: una sola conversazione."
+      },
+      {
+        "title": "Prezzi chiari",
+        "text": "Prezzo del tavolo e consumazione minima prima di prenotare."
+      },
+      {
+        "title": "Serate vere",
+        "text": "Le serate le pubblicano le discoteche stesse, con i tavoli che hanno davvero."
+      },
+      {
+        "title": "Tre lingue",
+        "text": "Pensata per chi vive a Madrid, per gli Erasmus e per chi è di passaggio."
+      }
     ]
   },
   "venues": {
@@ -45,5 +70,76 @@
   "footer": {
     "tagline": "Nozegando · Madrid",
     "age": "Riservato ai maggiorenni. Bevi responsabilmente."
+  },
+  "auth": {
+    "title": "Accedi o registrati",
+    "intro": "Ti mandiamo un link via email: aprilo da questo dispositivo per entrare. Se è la prima volta, l'account si crea da solo.",
+    "email": "Email",
+    "submit": "Inviami il link",
+    "sent": "Fatto! Controlla la posta e apri il link che ti abbiamo inviato.",
+    "errorEmail": "Scrivi un indirizzo email valido.",
+    "errorSend": "Non siamo riusciti a inviare l'email. Riprova tra qualche minuto.",
+    "errorLink": "Il link non è valido o è scaduto. Richiedine uno nuovo."
+  },
+  "account": {
+    "title": "Il mio account",
+    "profile": "Profilo",
+    "fullName": "Nome e cognome",
+    "phone": "Telefono",
+    "birthDate": "Data di nascita",
+    "birthHelp": "Serve per verificare che tu sia maggiorenne.",
+    "language": "Lingua preferita",
+    "save": "Salva",
+    "saved": "Profilo salvato.",
+    "errorAge": "Per usare l'app devi essere maggiorenne.",
+    "errorSave": "Non siamo riusciti a salvare. Riprova.",
+    "business": "Lavori nella notte?",
+    "venueCta": "Registra la tua discoteca",
+    "promoterCta": "Registrati come PR",
+    "myVenues": "Le mie discoteche",
+    "myPromoter": "Il mio profilo PR",
+    "admin": "Pannello admin",
+    "status": {
+      "pending": "In attesa di approvazione",
+      "approved": "Approvato",
+      "rejected": "Non approvato"
+    },
+    "venueSent": "Discoteca registrata: la controlliamo e ti avvisiamo appena è approvata.",
+    "promoterSent": "Profilo PR inviato: lo controlliamo e ti avvisiamo appena è approvato."
+  },
+  "venueForm": {
+    "title": "Registra la tua discoteca",
+    "intro": "Dopo l'invio controlliamo i dati. Finché non è approvata, le serate non sono visibili agli utenti.",
+    "name": "Nome della discoteca",
+    "address": "Indirizzo",
+    "district": "Zona",
+    "districtHelp": "Per esempio Castellana, Malasaña, Chamberí.",
+    "description": "Descrizione",
+    "descriptionHelp": "Scrivila nella tua lingua: le traduzioni arriveranno in seguito.",
+    "submit": "Invia per approvazione",
+    "errorName": "Scrivi il nome della discoteca.",
+    "errorSave": "Non siamo riusciti a registrare la discoteca. Riprova."
+  },
+  "promoterForm": {
+    "title": "Registrati come PR",
+    "intro": "Dopo l'approvazione, le discoteche per cui lavori potranno collegarti e riceverai le richieste di tavolo.",
+    "displayName": "Nome che vedranno i clienti",
+    "phone": "Telefono (WhatsApp)",
+    "submit": "Invia per approvazione",
+    "already": "Hai già un profilo PR.",
+    "errorName": "Scrivi il tuo nome.",
+    "errorSave": "Non siamo riusciti a registrarti. Riprova."
+  },
+  "admin": {
+    "title": "Pannello admin",
+    "pendingVenues": "Discoteche da approvare",
+    "pendingPromoters": "PR da approvare",
+    "none": "Niente da approvare.",
+    "approve": "Approva",
+    "reject": "Rifiuta",
+    "owner": "Titolare",
+    "phone": "Telefono",
+    "district": "Zona",
+    "done": "Aggiornato."
   }
 }

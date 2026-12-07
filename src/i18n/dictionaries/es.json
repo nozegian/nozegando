@@ -6,7 +6,11 @@
   "nav": {
     "howItWorks": "Cómo funciona",
     "forVenues": "Para discotecas y RRPP",
-    "language": "Idioma"
+    "language": "Idioma",
+    "login": "Entrar",
+    "account": "Mi cuenta",
+    "logout": "Salir",
+    "home": "Inicio"
   },
   "hero": {
     "eyebrow": "Madrid · mesas y reservados",
@@ -18,18 +22,39 @@
   "how": {
     "title": "Cómo funciona",
     "steps": [
-      { "title": "Pregunta en el chat", "text": "«El sábado somos 6, 500 €, reggaetón». En español, italiano o inglés." },
-      { "title": "Elige la fiesta", "text": "Recibes hasta 3 propuestas con tipo de mesa, precio y consumo mínimo." },
-      { "title": "El RRPP confirma", "text": "La solicitud llega directamente al RRPP de la discoteca. Recibes la confirmación en el móvil." }
+      {
+        "title": "Pregunta en el chat",
+        "text": "«El sábado somos 6, 500 €, reggaetón». En español, italiano o inglés."
+      },
+      {
+        "title": "Elige la fiesta",
+        "text": "Recibes hasta 3 propuestas con tipo de mesa, precio y consumo mínimo."
+      },
+      {
+        "title": "El RRPP confirma",
+        "text": "La solicitud llega directamente al RRPP de la discoteca. Recibes la confirmación en el móvil."
+      }
     ]
   },
   "features": {
     "title": "Por qué es diferente",
     "items": [
-      { "title": "Rápido", "text": "Sin webs lentas ni diez chats de WhatsApp: una sola conversación." },
-      { "title": "Precios claros", "text": "Precio de la mesa y consumo mínimo antes de reservar." },
-      { "title": "Fiestas reales", "text": "Las publican las propias discotecas, con las mesas que tienen de verdad." },
-      { "title": "Tres idiomas", "text": "Para quien vive en Madrid, para Erasmus y para quien está de paso." }
+      {
+        "title": "Rápido",
+        "text": "Sin webs lentas ni diez chats de WhatsApp: una sola conversación."
+      },
+      {
+        "title": "Precios claros",
+        "text": "Precio de la mesa y consumo mínimo antes de reservar."
+      },
+      {
+        "title": "Fiestas reales",
+        "text": "Las publican las propias discotecas, con las mesas que tienen de verdad."
+      },
+      {
+        "title": "Tres idiomas",
+        "text": "Para quien vive en Madrid, para Erasmus y para quien está de paso."
+      }
     ]
   },
   "venues": {
@@ -45,5 +70,76 @@
   "footer": {
     "tagline": "Nozegando · Madrid",
     "age": "Solo para mayores de 18 años. Bebe con responsabilidad."
+  },
+  "auth": {
+    "title": "Entra o regístrate",
+    "intro": "Te enviamos un enlace por email: ábrelo desde este dispositivo para entrar. Si es la primera vez, la cuenta se crea sola.",
+    "email": "Email",
+    "submit": "Envíame el enlace",
+    "sent": "¡Listo! Revisa tu correo y abre el enlace que te hemos enviado.",
+    "errorEmail": "Escribe un email válido.",
+    "errorSend": "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
+    "errorLink": "El enlace no es válido o ha caducado. Pide uno nuevo."
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "profile": "Perfil",
+    "fullName": "Nombre y apellidos",
+    "phone": "Teléfono",
+    "birthDate": "Fecha de nacimiento",
+    "birthHelp": "Sirve para comprobar que eres mayor de edad.",
+    "language": "Idioma preferido",
+    "save": "Guardar",
+    "saved": "Perfil guardado.",
+    "errorAge": "Para usar la app tienes que ser mayor de edad.",
+    "errorSave": "No hemos podido guardar. Inténtalo de nuevo.",
+    "business": "¿Trabajas en la noche?",
+    "venueCta": "Registra tu discoteca",
+    "promoterCta": "Regístrate como RRPP",
+    "myVenues": "Mis discotecas",
+    "myPromoter": "Mi perfil de RRPP",
+    "admin": "Panel de admin",
+    "status": {
+      "pending": "Pendiente de aprobación",
+      "approved": "Aprobado",
+      "rejected": "No aprobado"
+    },
+    "venueSent": "Discoteca registrada: la revisamos y te avisamos en cuanto esté aprobada.",
+    "promoterSent": "Perfil de RRPP enviado: lo revisamos y te avisamos en cuanto esté aprobado."
+  },
+  "venueForm": {
+    "title": "Registra tu discoteca",
+    "intro": "Después del envío revisamos los datos. Hasta que esté aprobada, sus fiestas no son visibles para los usuarios.",
+    "name": "Nombre de la discoteca",
+    "address": "Dirección",
+    "district": "Zona",
+    "districtHelp": "Por ejemplo Castellana, Malasaña, Chamberí.",
+    "description": "Descripción",
+    "descriptionHelp": "Escríbela en tu idioma: las traducciones llegarán más adelante.",
+    "submit": "Enviar para aprobación",
+    "errorName": "Escribe el nombre de la discoteca.",
+    "errorSave": "No hemos podido registrar la discoteca. Inténtalo de nuevo."
+  },
+  "promoterForm": {
+    "title": "Regístrate como RRPP",
+    "intro": "Una vez aprobado, las discotecas para las que trabajas podrán vincularte y recibirás las solicitudes de mesa.",
+    "displayName": "Nombre que verán los clientes",
+    "phone": "Teléfono (WhatsApp)",
+    "submit": "Enviar para aprobación",
+    "already": "Ya tienes un perfil de RRPP.",
+    "errorName": "Escribe tu nombre.",
+    "errorSave": "No hemos podido registrarte. Inténtalo de nuevo."
+  },
+  "admin": {
+    "title": "Panel de admin",
+    "pendingVenues": "Discotecas por aprobar",
+    "pendingPromoters": "RRPP por aprobar",
+    "none": "Nada por aprobar.",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "owner": "Titular",
+    "phone": "Teléfono",
+    "district": "Zona",
+    "done": "Actualizado."
   }
 }

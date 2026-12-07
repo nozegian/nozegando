@@ -6,7 +6,11 @@
   "nav": {
     "howItWorks": "How it works",
     "forVenues": "For clubs and promoters",
-    "language": "Language"
+    "language": "Language",
+    "login": "Log in",
+    "account": "My account",
+    "logout": "Log out",
+    "home": "Home"
   },
   "hero": {
     "eyebrow": "Madrid · tables and VIP",
@@ -18,18 +22,39 @@
   "how": {
     "title": "How it works",
     "steps": [
-      { "title": "Ask in the chat", "text": "“Saturday, 6 of us, €500, reggaeton.” In English, Spanish or Italian." },
-      { "title": "Pick your night", "text": "Get up to 3 options with table type, price and minimum spend." },
-      { "title": "The promoter confirms", "text": "Your request goes straight to the club's promoter. You get the confirmation on your phone." }
+      {
+        "title": "Ask in the chat",
+        "text": "“Saturday, 6 of us, €500, reggaeton.” In English, Spanish or Italian."
+      },
+      {
+        "title": "Pick your night",
+        "text": "Get up to 3 options with table type, price and minimum spend."
+      },
+      {
+        "title": "The promoter confirms",
+        "text": "Your request goes straight to the club's promoter. You get the confirmation on your phone."
+      }
     ]
   },
   "features": {
     "title": "Why it's different",
     "items": [
-      { "title": "Fast", "text": "No slow websites, no ten WhatsApp chats: one conversation." },
-      { "title": "Clear prices", "text": "Table price and minimum spend before you book." },
-      { "title": "Real nights", "text": "Published by the clubs themselves, with the tables they actually have." },
-      { "title": "Three languages", "text": "For people living in Madrid, Erasmus students and visitors." }
+      {
+        "title": "Fast",
+        "text": "No slow websites, no ten WhatsApp chats: one conversation."
+      },
+      {
+        "title": "Clear prices",
+        "text": "Table price and minimum spend before you book."
+      },
+      {
+        "title": "Real nights",
+        "text": "Published by the clubs themselves, with the tables they actually have."
+      },
+      {
+        "title": "Three languages",
+        "text": "For people living in Madrid, Erasmus students and visitors."
+      }
     ]
   },
   "venues": {
@@ -45,5 +70,76 @@
   "footer": {
     "tagline": "Nozegando · Madrid",
     "age": "Over 18s only. Please drink responsibly."
+  },
+  "auth": {
+    "title": "Log in or sign up",
+    "intro": "We'll email you a link: open it on this device to get in. If it's your first time, your account is created automatically.",
+    "email": "Email",
+    "submit": "Send me the link",
+    "sent": "Done! Check your inbox and open the link we sent you.",
+    "errorEmail": "Enter a valid email address.",
+    "errorSend": "We couldn't send the email. Please try again in a few minutes.",
+    "errorLink": "The link is invalid or has expired. Request a new one."
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "birthDate": "Date of birth",
+    "birthHelp": "Used to check that you are over 18.",
+    "language": "Preferred language",
+    "save": "Save",
+    "saved": "Profile saved.",
+    "errorAge": "You must be over 18 to use the app.",
+    "errorSave": "We couldn't save. Please try again.",
+    "business": "Do you work in nightlife?",
+    "venueCta": "Register your club",
+    "promoterCta": "Sign up as a promoter",
+    "myVenues": "My clubs",
+    "myPromoter": "My promoter profile",
+    "admin": "Admin dashboard",
+    "status": {
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "rejected": "Not approved"
+    },
+    "venueSent": "Club registered: we'll review it and let you know once it's approved.",
+    "promoterSent": "Promoter profile sent: we'll review it and let you know once it's approved."
+  },
+  "venueForm": {
+    "title": "Register your club",
+    "intro": "We review the details after you submit. Until it's approved, its nights are not visible to users.",
+    "name": "Club name",
+    "address": "Address",
+    "district": "Area",
+    "districtHelp": "For example Castellana, Malasaña, Chamberí.",
+    "description": "Description",
+    "descriptionHelp": "Write it in your language: translations will come later.",
+    "submit": "Submit for approval",
+    "errorName": "Enter the club's name.",
+    "errorSave": "We couldn't register the club. Please try again."
+  },
+  "promoterForm": {
+    "title": "Sign up as a promoter",
+    "intro": "Once approved, the clubs you work for can link you and you'll receive table requests.",
+    "displayName": "Name customers will see",
+    "phone": "Phone (WhatsApp)",
+    "submit": "Submit for approval",
+    "already": "You already have a promoter profile.",
+    "errorName": "Enter your name.",
+    "errorSave": "We couldn't sign you up. Please try again."
+  },
+  "admin": {
+    "title": "Admin dashboard",
+    "pendingVenues": "Clubs to approve",
+    "pendingPromoters": "Promoters to approve",
+    "none": "Nothing to approve.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "owner": "Owner",
+    "phone": "Phone",
+    "district": "Area",
+    "done": "Updated."
   }
 }

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { SiteHeader } from "@/components/SiteHeader";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -10,10 +10,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5">
-        <span className="text-lg font-semibold tracking-tight">Nozegando</span>
-        <LanguageSwitcher current={lang} label={t.nav.language} />
-      </header>
+      <SiteHeader lang={lang} t={t} />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-5">
         <section className="py-16 sm:py-24">
