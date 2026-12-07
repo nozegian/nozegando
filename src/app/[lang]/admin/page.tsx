@@ -7,8 +7,9 @@ import { requireUser } from "@/lib/page";
 import Link from "next/link";
 import { INQUIRY_FIELDS, InquiryCard } from "@/components/InquiryCard";
 import { ListingForm } from "@/components/ListingForm";
-import { requestTime } from "@/lib/time";
-import { respondToInquiry } from "../pr/actions";
+import { formatEuros } from "@/lib/money";
+import { formatNight, formatTime, requestTime } from "@/lib/time";
+import { respondToInquiry, respondToRequest } from "../pr/actions";
 import { createListing, setApproval } from "./actions";
 
 function Decision({ action, kind, id, t }: { action: (form: FormData) => Promise<void>; kind: string; id: string; t: Dictionary }) {
@@ -32,7 +33,7 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
   if (!me?.is_admin) notFound();
   const query = await searchParams;
 
-  const [{ data: venues }, { data: promoters }, { data: allVenues }, { data: unassigned }] = await Promise.all([
+  const [{ data: venues }, { data: promoters }, { data: allVenues }, { data: unassigned }, { data: unassignedBookings }] = await Promise.all([
     supabase
       .from("venues")
       .select("id, name, district, address, owner:profiles(full_name, phone)")
@@ -50,9 +51,18 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
       .is("promoter_id", null)
       .eq("status", "pending")
       .order("expires_at"),
+    supabase
+      .from("booking_requests")
+      .select(
+        "id, guests, arrival_time, contact_name, contact_phone, notes, expires_at, event:events(name, starts_at, venue:venues(name)), table:table_types!booking_requests_table_type_id_fkey(name, price_cents)",
+      )
+      .is("promoter_id", null)
+      .eq("status", "pending")
+      .order("expires_at"),
   ]);
   const now = await requestTime();
   const openUnassigned = (unassigned ?? []).filter((r) => r.expires_at && Date.parse(r.expires_at) > now);
+  const openBookings = (unassignedBookings ?? []).filter((r) => r.expires_at && Date.parse(r.expires_at) > now && r.event && r.table);
   const statusLabel = { approved: t.admin.visible, rejected: t.admin.hidden, pending: t.admin.pendingStatus };
   const action = setApproval.bind(null, lang);
 
@@ -64,7 +74,26 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
         <section id="inquiries" className="scroll-mt-8 space-y-3">
           <h2 className="text-xl font-semibold">{t.admin.unassigned}</h2>
           <p className="text-sm text-muted">{t.admin.unassignedHelp}</p>
-          {openUnassigned.length === 0 && <p className="text-muted">{t.admin.noUnassigned}</p>}
+          {openUnassigned.length === 0 && openBookings.length === 0 && <p className="text-muted">{t.admin.noUnassigned}</p>}
+          {openBookings.map((r) => (
+            <article key={r.id} className="space-y-3 rounded-2xl border border-accent/40 bg-night-soft p-5">
+              <p className="text-sm text-muted">{r.event!.venue?.name} · {r.event!.name} · {formatNight(r.event!.starts_at, lang)}</p>
+              <h3 className="text-lg font-semibold">
+                {r.table!.name} · {r.guests} {t.prPanel.guests} · {formatEuros(r.table!.price_cents, lang)}
+              </h3>
+              <p className="text-sm">
+                {r.contact_name} · {r.contact_phone}
+                {r.arrival_time && ` · ${r.arrival_time.slice(0, 5)}`}
+                {r.notes && ` · ${r.notes}`}
+              </p>
+              <p className="text-sm text-accent">{t.prPanel.expiresIn} {formatTime(r.expires_at!, lang)}</p>
+              <form action={respondToRequest.bind(null, lang, "admin")} className="flex flex-wrap gap-2">
+                <input type="hidden" name="request_id" value={r.id} />
+                <button name="action" value="confirm" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-night">{t.prPanel.confirm}</button>
+                <button name="action" value="reject" className={`${secondaryButtonClass} text-sm`}>{t.prPanel.reject}</button>
+              </form>
+            </article>
+          ))}
           {openUnassigned.map((r) => (
             <InquiryCard key={r.id} inquiry={r} action={respondToInquiry.bind(null, lang, "admin")} lang={lang} t={t} />
           ))}

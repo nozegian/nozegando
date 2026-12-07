@@ -8,7 +8,8 @@ Clubs publish nights, tables and prices; table requests go to the club's promote
 
 ## Stack
 - Next.js 16 App Router + TypeScript + Tailwind CSS 4, `src/` layout. Middleware is called Proxy (`src/proxy.ts`).
-- Planned: Supabase (Postgres + auth), Claude API for the chatbot, Vercel hosting, Stripe in a later phase.
+- Supabase (Postgres + auth, migrations in `supabase/migrations`), Claude API for the chatbot (`src/app/api/chat/route.ts`, tools in `src/lib/chat/`), Vercel hosting. Stripe in a later phase.
+- The chatbot needs `ANTHROPIC_API_KEY` as a server-side environment variable (Vercel). Never commit it.
 
 ## Languages
 - Locales: `es` (default), `it`, `en` — see `src/i18n/config.ts`.
@@ -20,7 +21,10 @@ Clubs publish nights, tables and prices; table requests go to the club's promote
 - The chatbot only proposes nights and tables that exist in the database; it never invents venues, prices or availability.
 - Only the promoter confirms a booking; the app never promises availability.
 - Over-18 only.
-- A promoter has 3 hours to answer a request (1 hour if the night starts within 24 hours); then it expires.
+- A promoter has 3 hours to answer a request (1 hour if the night starts within 24 hours); then it expires (pg_cron job every 5 minutes).
+- A venue with `owner_id` null is a listing managed by Nozegando: the admin and its linked promoters load nights and tables until the club signs up.
+- A request goes to an active promoter of the club; with none, it stays unassigned and the admin answers it.
+- Clubs without a published night take "general requests" (`table_inquiries`): date, group size, budget; a promoter answers with an offer.
 
 ## Commands
 - `npm run dev` — local server

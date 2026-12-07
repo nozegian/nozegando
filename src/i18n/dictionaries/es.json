@@ -17,7 +17,7 @@
     "title": "La mesa que quieres, esta noche, en dos minutos.",
     "subtitle": "Escribe cuántos sois, el presupuesto y la música que os gusta. Te proponemos fiestas con mesas disponibles y el RRPP te confirma la reserva.",
     "cta": "Descubre cómo funciona",
-    "soon": "El chat llega muy pronto."
+    "chatCta": "Empieza a chatear"
   },
   "how": {
     "title": "Cómo funciona",
@@ -110,7 +110,9 @@
     "manage": "Gestionar",
     "prPanel": "Panel de RRPP",
     "prCode": "Tu código de RRPP",
-    "prCodeHelp": "Dáselo a las discotecas para las que trabajas: lo introducen en su panel para vincularte."
+    "prCodeHelp": "Dáselo a las discotecas para las que trabajas: lo introducen en su panel para vincularte.",
+    "myNights": "Mis noches",
+    "chat": "Buscar una noche"
   },
   "venueForm": {
     "title": "Registra tu discoteca",
@@ -156,8 +158,8 @@
     "manage": "Gestionar",
     "addVenue": "Añadir discoteca",
     "venueAdded": "Discoteca añadida.",
-    "unassigned": "Solicitudes generales sin RRPP",
-    "unassignedHelp": "Discotecas sin RRPP activos: estas solicitudes las respondes tú.",
+    "unassigned": "Solicitudes sin RRPP",
+    "unassignedHelp": "Discotecas sin RRPP activos: estas solicitudes (mesas y solicitudes generales) las respondes tú.",
     "noUnassigned": "Ninguna solicitud pendiente."
   },
   "genres": {
@@ -325,5 +327,93 @@
     "deleteHelp": "Se borran también sus fiestas, mesas y solicitudes. No se puede deshacer.",
     "deleteConfirm": "Confirmo que quiero eliminarla",
     "delete": "Eliminar"
+  },
+  "chat": {
+    "title": "Encuentra tu noche",
+    "intro": "Dime cuándo quieres salir, cuántos sois, el presupuesto y qué música os gusta.",
+    "placeholder": "Ej.: sábado, 6 personas, 400 €, reggaeton",
+    "send": "Enviar",
+    "searching": "Buscando fiestas…",
+    "writing": "Escribiendo…",
+    "examples": [
+      "Esta noche somos 4, presupuesto 200 €",
+      "Sábado mesa para 8, reggaeton",
+      "Discotecas de techno en Madrid"
+    ],
+    "newChat": "Nueva conversación",
+    "myNights": "Mis noches",
+    "errors": {
+      "auth": "Inicia sesión para usar el chat.",
+      "quota": "Has llegado al límite de mensajes de hoy. Vuelve mañana.",
+      "input": "El mensaje es demasiado largo.",
+      "ai": "El asistente no responde ahora. Inténtalo dentro de un rato.",
+      "refusal": "No puedo ayudarte con esta petición.",
+      "network": "Se ha perdido la conexión. Inténtalo de nuevo."
+    }
+  },
+  "card": {
+    "tables": "Mesas",
+    "free": "Quedan",
+    "soldOut": "Agotadas",
+    "people": "personas",
+    "minSpend": "consumo mínimo",
+    "dressCode": "Dress code",
+    "noTables": "Aún no hay mesas cargadas para esta fiesta.",
+    "request": "Solicitar",
+    "requestGeneral": "Pedir mesa",
+    "generalHelp": "Pide mesa para una fecha: un RRPP te responde con una oferta."
+  },
+  "requestForm": {
+    "guests": "Personas",
+    "arrival": "Hora de llegada (opcional)",
+    "name": "Nombre",
+    "phone": "Teléfono (WhatsApp)",
+    "notes": "Notas (opcional)",
+    "date": "Fecha",
+    "budget": "Presupuesto en € (opcional)",
+    "submit": "Enviar solicitud",
+    "cancel": "Cancelar",
+    "sent": "¡Solicitud enviada! Te responden en 3 horas como máximo (1 hora si la fiesta es dentro de 24 horas).",
+    "seeStatus": "Ver el estado",
+    "errors": {
+      "age": "Para reservar tienes que ser mayor de edad: añade tu fecha de nacimiento en tu cuenta.",
+      "soldout": "Esta mesa está agotada.",
+      "guests": "El número de personas no vale para esta mesa.",
+      "date": "Elige una fecha entre hoy y los próximos 90 días.",
+      "closed": "Esta fiesta ya no acepta reservas.",
+      "save": "No se ha podido enviar la solicitud. Inténtalo de nuevo."
+    }
+  },
+  "myNights": {
+    "title": "Mis noches",
+    "empty": "Aún no has pedido ninguna mesa.",
+    "startChat": "Buscar una noche",
+    "bookings": "Mesas en fiestas",
+    "inquiries": "Solicitudes generales",
+    "answerBy": "Respuesta antes de las",
+    "proposal": "El RRPP propone:",
+    "offer": "Oferta:",
+    "accept": "Aceptar",
+    "cancel": "Cancelar solicitud",
+    "done": "Actualizado.",
+    "error": "No se ha podido: la solicitud puede haber cambiado. Recarga la página.",
+    "past": "Anteriores",
+    "status": {
+      "pending": "Esperando al RRPP",
+      "confirmed": "Confirmada",
+      "rejected": "No disponible",
+      "alternative_proposed": "Te proponen otra mesa",
+      "accepted": "Confirmada",
+      "cancelled": "Cancelada",
+      "expired": "Sin respuesta a tiempo"
+    },
+    "inquiryStatus": {
+      "pending": "Esperando al RRPP",
+      "offered": "Has recibido una oferta",
+      "accepted": "Oferta aceptada",
+      "rejected": "No disponible",
+      "cancelled": "Cancelada",
+      "expired": "Sin respuesta a tiempo"
+    }
   }
 }

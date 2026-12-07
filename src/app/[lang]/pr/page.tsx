@@ -95,7 +95,7 @@ async function PromoterContent({ params, searchParams }: PageProps<"/[lang]/pr">
 
   const shown = new Set([...incoming.map((r) => r.id), ...bookedUpcoming.map((r) => r.id)]);
   const history = all.filter((r) => !shown.has(r.id)).slice(0, 20);
-  const respond = respondToRequest.bind(null, lang);
+  const respond = respondToRequest.bind(null, lang, "pr");
   const today = madridToday(now);
   const openInquiries = (inquiries ?? []).filter(
     (r) => r.status === "pending" && r.expires_at && Date.parse(r.expires_at) > now,

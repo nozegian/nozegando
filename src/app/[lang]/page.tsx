@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { hasLocale } from "@/i18n/config";
@@ -20,13 +21,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">{t.hero.subtitle}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#how"
+            <Link
+              href={`/${lang}/chat`}
               className="rounded-full bg-accent px-6 py-3 font-semibold text-night transition-opacity hover:opacity-90"
             >
+              {t.hero.chatCta}
+            </Link>
+            <a href="#how" className="rounded-full border border-line px-6 py-3 font-semibold hover:border-ink">
               {t.hero.cta}
             </a>
-            <span className="text-sm text-muted">{t.hero.soon}</span>
           </div>
         </section>
 

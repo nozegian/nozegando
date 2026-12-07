@@ -17,7 +17,7 @@
     "title": "Il tavolo giusto, stasera, in due minuti.",
     "subtitle": "Scrivi quanti siete, il budget e la musica che vi piace. Ti proponiamo le serate con tavoli disponibili e il PR ti conferma la prenotazione.",
     "cta": "Scopri come funziona",
-    "soon": "La chat arriva a breve."
+    "chatCta": "Inizia la chat"
   },
   "how": {
     "title": "Come funziona",
@@ -110,7 +110,9 @@
     "manage": "Gestisci",
     "prPanel": "Pannello PR",
     "prCode": "Il tuo codice PR",
-    "prCodeHelp": "Dallo alle discoteche per cui lavori: lo inseriscono nel loro pannello per collegarti."
+    "prCodeHelp": "Dallo alle discoteche per cui lavori: lo inseriscono nel loro pannello per collegarti.",
+    "myNights": "Le mie serate",
+    "chat": "Cerca una serata"
   },
   "venueForm": {
     "title": "Registra la tua discoteca",
@@ -156,8 +158,8 @@
     "manage": "Gestisci",
     "addVenue": "Aggiungi discoteca",
     "venueAdded": "Discoteca aggiunta.",
-    "unassigned": "Richieste generiche senza PR",
-    "unassignedHelp": "Discoteche senza PR attivi: a queste richieste rispondi tu.",
+    "unassigned": "Richieste senza PR",
+    "unassignedHelp": "Discoteche senza PR attivi: a queste richieste (tavoli e richieste generiche) rispondi tu.",
     "noUnassigned": "Nessuna richiesta in attesa."
   },
   "genres": {
@@ -325,5 +327,93 @@
     "deleteHelp": "Vengono cancellate anche le sue serate, i tavoli e le richieste. Non si può annullare.",
     "deleteConfirm": "Confermo che voglio eliminarla",
     "delete": "Elimina"
+  },
+  "chat": {
+    "title": "Trova la tua serata",
+    "intro": "Dimmi quando vuoi uscire, quanti siete, il budget e che musica vi piace.",
+    "placeholder": "Es.: sabato, 6 persone, 400 €, reggaeton",
+    "send": "Invia",
+    "searching": "Cerco tra le serate…",
+    "writing": "Sto scrivendo…",
+    "examples": [
+      "Stasera siamo in 4, budget 200 €",
+      "Sabato tavolo per 8, reggaeton",
+      "Discoteche techno a Madrid"
+    ],
+    "newChat": "Nuova chat",
+    "myNights": "Le mie serate",
+    "errors": {
+      "auth": "Accedi per usare la chat.",
+      "quota": "Hai raggiunto il limite di messaggi di oggi. Riprova domani.",
+      "input": "Il messaggio è troppo lungo.",
+      "ai": "L'assistente non risponde in questo momento. Riprova tra poco.",
+      "refusal": "Non posso aiutarti con questa richiesta.",
+      "network": "Connessione persa. Riprova."
+    }
+  },
+  "card": {
+    "tables": "Tavoli",
+    "free": "Disponibili",
+    "soldOut": "Esauriti",
+    "people": "persone",
+    "minSpend": "consumo minimo",
+    "dressCode": "Dress code",
+    "noTables": "Non ci sono ancora tavoli caricati per questa serata.",
+    "request": "Richiedi",
+    "requestGeneral": "Chiedi un tavolo",
+    "generalHelp": "Chiedi un tavolo per una data: un PR ti risponde con un'offerta."
+  },
+  "requestForm": {
+    "guests": "Persone",
+    "arrival": "Orario di arrivo (facoltativo)",
+    "name": "Nome",
+    "phone": "Telefono (WhatsApp)",
+    "notes": "Note (facoltative)",
+    "date": "Data",
+    "budget": "Budget in € (facoltativo)",
+    "submit": "Invia richiesta",
+    "cancel": "Annulla",
+    "sent": "Richiesta inviata! Ti rispondono entro 3 ore (1 ora se la serata è entro 24 ore).",
+    "seeStatus": "Vedi lo stato",
+    "errors": {
+      "age": "Per prenotare devi essere maggiorenne: aggiungi la data di nascita nel tuo account.",
+      "soldout": "Questo tavolo è esaurito.",
+      "guests": "Il numero di persone non va bene per questo tavolo.",
+      "date": "Scegli una data tra oggi e i prossimi 90 giorni.",
+      "closed": "Questa serata non accetta più prenotazioni.",
+      "save": "Non è stato possibile inviare la richiesta. Riprova."
+    }
+  },
+  "myNights": {
+    "title": "Le mie serate",
+    "empty": "Non hai ancora chiesto nessun tavolo.",
+    "startChat": "Cerca una serata",
+    "bookings": "Tavoli alle serate",
+    "inquiries": "Richieste generiche",
+    "answerBy": "Risposta entro le",
+    "proposal": "Il PR propone:",
+    "offer": "Offerta:",
+    "accept": "Accetta",
+    "cancel": "Annulla richiesta",
+    "done": "Aggiornato.",
+    "error": "Non è stato possibile: la richiesta potrebbe essere cambiata. Ricarica la pagina.",
+    "past": "Precedenti",
+    "status": {
+      "pending": "In attesa del PR",
+      "confirmed": "Confermata",
+      "rejected": "Non disponibile",
+      "alternative_proposed": "Ti propongono un altro tavolo",
+      "accepted": "Confermata",
+      "cancelled": "Annullata",
+      "expired": "Nessuna risposta in tempo"
+    },
+    "inquiryStatus": {
+      "pending": "In attesa del PR",
+      "offered": "Hai ricevuto un'offerta",
+      "accepted": "Offerta accettata",
+      "rejected": "Non disponibile",
+      "cancelled": "Annullata",
+      "expired": "Nessuna risposta in tempo"
+    }
   }
 }

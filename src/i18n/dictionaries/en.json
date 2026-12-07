@@ -17,7 +17,7 @@
     "title": "The table you want, tonight, in two minutes.",
     "subtitle": "Tell us how many you are, your budget and the music you like. We show you nights with tables available and the promoter confirms your booking.",
     "cta": "See how it works",
-    "soon": "Chat coming soon."
+    "chatCta": "Start chatting"
   },
   "how": {
     "title": "How it works",
@@ -110,7 +110,9 @@
     "manage": "Manage",
     "prPanel": "Promoter dashboard",
     "prCode": "Your promoter code",
-    "prCodeHelp": "Give it to the clubs you work for: they enter it in their dashboard to link you."
+    "prCodeHelp": "Give it to the clubs you work for: they enter it in their dashboard to link you.",
+    "myNights": "My nights",
+    "chat": "Find a night"
   },
   "venueForm": {
     "title": "Register your club",
@@ -156,8 +158,8 @@
     "manage": "Manage",
     "addVenue": "Add a club",
     "venueAdded": "Club added.",
-    "unassigned": "General requests with no promoter",
-    "unassignedHelp": "Clubs with no active promoter: you answer these requests.",
+    "unassigned": "Requests with no promoter",
+    "unassignedHelp": "Clubs with no active promoter: you answer these requests (tables and general requests).",
     "noUnassigned": "No requests waiting."
   },
   "genres": {
@@ -325,5 +327,93 @@
     "deleteHelp": "Its nights, tables and requests are deleted too. This cannot be undone.",
     "deleteConfirm": "I confirm I want to delete it",
     "delete": "Delete"
+  },
+  "chat": {
+    "title": "Find your night",
+    "intro": "Tell me when you want to go out, how many you are, your budget and the music you like.",
+    "placeholder": "E.g. Saturday, 6 people, €400, reggaeton",
+    "send": "Send",
+    "searching": "Looking for nights…",
+    "writing": "Typing…",
+    "examples": [
+      "Tonight, 4 of us, €200 budget",
+      "Saturday, table for 8, reggaeton",
+      "Techno clubs in Madrid"
+    ],
+    "newChat": "New chat",
+    "myNights": "My nights",
+    "errors": {
+      "auth": "Log in to use the chat.",
+      "quota": "You've reached today's message limit. Come back tomorrow.",
+      "input": "The message is too long.",
+      "ai": "The assistant isn't answering right now. Try again in a moment.",
+      "refusal": "I can't help with this request.",
+      "network": "Connection lost. Please try again."
+    }
+  },
+  "card": {
+    "tables": "Tables",
+    "free": "Left",
+    "soldOut": "Sold out",
+    "people": "people",
+    "minSpend": "minimum spend",
+    "dressCode": "Dress code",
+    "noTables": "No tables listed for this night yet.",
+    "request": "Request",
+    "requestGeneral": "Ask for a table",
+    "generalHelp": "Ask for a table on a date: a promoter answers with an offer."
+  },
+  "requestForm": {
+    "guests": "People",
+    "arrival": "Arrival time (optional)",
+    "name": "Name",
+    "phone": "Phone (WhatsApp)",
+    "notes": "Notes (optional)",
+    "date": "Date",
+    "budget": "Budget in € (optional)",
+    "submit": "Send request",
+    "cancel": "Cancel",
+    "sent": "Request sent! You'll get an answer within 3 hours (1 hour if the night is within 24 hours).",
+    "seeStatus": "See the status",
+    "errors": {
+      "age": "You must be 18 or over to book: add your date of birth in your account.",
+      "soldout": "This table is sold out.",
+      "guests": "The number of people doesn't fit this table.",
+      "date": "Pick a date between today and the next 90 days.",
+      "closed": "This night no longer takes bookings.",
+      "save": "Could not send the request. Please try again."
+    }
+  },
+  "myNights": {
+    "title": "My nights",
+    "empty": "You haven't asked for a table yet.",
+    "startChat": "Find a night",
+    "bookings": "Tables at nights",
+    "inquiries": "General requests",
+    "answerBy": "Answer by",
+    "proposal": "The promoter suggests:",
+    "offer": "Offer:",
+    "accept": "Accept",
+    "cancel": "Cancel request",
+    "done": "Updated.",
+    "error": "That didn't work: the request may have changed. Reload the page.",
+    "past": "Earlier",
+    "status": {
+      "pending": "Waiting for the promoter",
+      "confirmed": "Confirmed",
+      "rejected": "Not available",
+      "alternative_proposed": "You've been offered another table",
+      "accepted": "Confirmed",
+      "cancelled": "Cancelled",
+      "expired": "No answer in time"
+    },
+    "inquiryStatus": {
+      "pending": "Waiting for the promoter",
+      "offered": "You have an offer",
+      "accepted": "Offer accepted",
+      "rejected": "Not available",
+      "cancelled": "Cancelled",
+      "expired": "No answer in time"
+    }
   }
 }

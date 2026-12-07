@@ -23,6 +23,10 @@ async function AccountPageContent({ params, searchParams }: PageProps<"/[lang]/a
         {query.venue === "sent" && <Notice tone="ok">{t.account.venueSent}</Notice>}
         {query.promoter === "sent" && <Notice tone="ok">{t.account.promoterSent}</Notice>}
         {query.error === "age" && <Notice tone="error">{t.account.errorAge}</Notice>}
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/${lang}/chat`} className={buttonClass}>{t.account.chat}</Link>
+          <Link href={`/${lang}/my-nights`} className={secondaryButtonClass}>{t.account.myNights}</Link>
+        </div>
         {query.error === "save" && <Notice tone="error">{t.account.errorSave}</Notice>}
 
         <section className="space-y-5">
