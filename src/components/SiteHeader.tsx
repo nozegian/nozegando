@@ -22,7 +22,7 @@ async function AccountLink({ lang, t }: { lang: Locale; t: Dictionary }) {
 export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-5">
-      <Link href={`/${lang}`} className="text-lg font-semibold tracking-tight">
+      <Link href={`/${lang}`} translate="no" className="text-lg font-semibold tracking-tight">
         Nozegando
       </Link>
       <div className="flex items-center gap-3">
