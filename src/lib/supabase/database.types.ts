@@ -108,6 +108,33 @@ export type Database = {
           },
         ]
       }
+      chat_usage: {
+        Row: {
+          day: string
+          messages: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          messages?: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          messages?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_usage_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           created_at: string
@@ -226,6 +253,89 @@ export type Database = {
           },
         ]
       }
+      table_inquiries: {
+        Row: {
+          arrival_time: string | null
+          budget_cents: number | null
+          contact_name: string
+          contact_phone: string
+          created_at: string
+          expires_at: string | null
+          guests: number
+          id: string
+          night_date: string
+          notes: string | null
+          offer_message: string | null
+          offer_price_cents: number | null
+          promoter_id: string | null
+          responded_at: string | null
+          status: Database["public"]["Enums"]["inquiry_status"]
+          user_id: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          arrival_time?: string | null
+          budget_cents?: number | null
+          contact_name: string
+          contact_phone: string
+          created_at?: string
+          expires_at?: string | null
+          guests: number
+          id?: string
+          night_date: string
+          notes?: string | null
+          offer_message?: string | null
+          offer_price_cents?: number | null
+          promoter_id?: string | null
+          responded_at?: string | null
+          status?: Database["public"]["Enums"]["inquiry_status"]
+          user_id: string
+          venue_id: string
+        }
+        Update: {
+          arrival_time?: string | null
+          budget_cents?: number | null
+          contact_name?: string
+          contact_phone?: string
+          created_at?: string
+          expires_at?: string | null
+          guests?: number
+          id?: string
+          night_date?: string
+          notes?: string | null
+          offer_message?: string | null
+          offer_price_cents?: number | null
+          promoter_id?: string | null
+          responded_at?: string | null
+          status?: Database["public"]["Enums"]["inquiry_status"]
+          user_id?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "table_inquiries_promoter_id_fkey"
+            columns: ["promoter_id"]
+            isOneToOne: false
+            referencedRelation: "promoters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "table_inquiries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "table_inquiries_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       table_types: {
         Row: {
           created_at: string
@@ -317,12 +427,15 @@ export type Database = {
           created_at: string
           description: NonNullable<Json>
           district: string | null
+          genres: string[]
           id: string
+          instagram: string | null
           min_age: number
           name: string
-          owner_id: string
+          owner_id: string | null
           photo_url: string | null
           status: Database["public"]["Enums"]["approval_status"]
+          website: string | null
         }
         ComputedFields: never
         Insert: {
@@ -330,24 +443,30 @@ export type Database = {
           created_at?: string
           description?: NonNullable<Json>
           district?: string | null
+          genres?: string[]
           id?: string
+          instagram?: string | null
           min_age?: number
           name: string
-          owner_id: string
+          owner_id?: string | null
           photo_url?: string | null
           status?: Database["public"]["Enums"]["approval_status"]
+          website?: string | null
         }
         Update: {
           address?: string | null
           created_at?: string
           description?: NonNullable<Json>
           district?: string | null
+          genres?: string[]
           id?: string
+          instagram?: string | null
           min_age?: number
           name?: string
-          owner_id?: string
+          owner_id?: string | null
           photo_url?: string | null
           status?: Database["public"]["Enums"]["approval_status"]
+          website?: string | null
         }
         Relationships: [
           {
@@ -364,11 +483,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_manage_venue: { Args: { target: string }; Returns: boolean }
+      consume_chat_quota: { Args: Record<PropertyKey, never>; Returns: boolean }
       event_is_public: { Args: { target: string }; Returns: boolean }
       expire_overdue_bookings: {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      inquiry_night_start: { Args: { night: string }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_promoter_id: { Args: Record<PropertyKey, never>; Returns: string }
       owns_venue: { Args: { target: string }; Returns: boolean }
@@ -404,6 +526,39 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      respond_to_inquiry: {
+        Args: {
+          action: string
+          inquiry_id: string
+          message?: string
+          price_cents?: number
+        }
+        Returns: {
+          arrival_time: string | null
+          budget_cents: number | null
+          contact_name: string
+          contact_phone: string
+          created_at: string
+          expires_at: string | null
+          guests: number
+          id: string
+          night_date: string
+          notes: string | null
+          offer_message: string | null
+          offer_price_cents: number | null
+          promoter_id: string | null
+          responded_at: string | null
+          status: Database["public"]["Enums"]["inquiry_status"]
+          user_id: string
+          venue_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "table_inquiries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       tables_available: { Args: { target: string }; Returns: number }
       update_my_booking: {
         Args: { action: string; request_id: string }
@@ -432,6 +587,34 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      update_my_inquiry: {
+        Args: { action: string; inquiry_id: string }
+        Returns: {
+          arrival_time: string | null
+          budget_cents: number | null
+          contact_name: string
+          contact_phone: string
+          created_at: string
+          expires_at: string | null
+          guests: number
+          id: string
+          night_date: string
+          notes: string | null
+          offer_message: string | null
+          offer_price_cents: number | null
+          promoter_id: string | null
+          responded_at: string | null
+          status: Database["public"]["Enums"]["inquiry_status"]
+          user_id: string
+          venue_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "table_inquiries"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       venue_of_event: { Args: { target: string }; Returns: string }
       works_for_venue: { Args: { target: string }; Returns: boolean }
     }
@@ -443,6 +626,13 @@ export type Database = {
         | "rejected"
         | "alternative_proposed"
         | "accepted"
+        | "cancelled"
+        | "expired"
+      inquiry_status:
+        | "pending"
+        | "offered"
+        | "accepted"
+        | "rejected"
         | "cancelled"
         | "expired"
     }
@@ -579,6 +769,14 @@ export const Constants = {
         "rejected",
         "alternative_proposed",
         "accepted",
+        "cancelled",
+        "expired",
+      ],
+      inquiry_status: [
+        "pending",
+        "offered",
+        "accepted",
+        "rejected",
         "cancelled",
         "expired",
       ],
