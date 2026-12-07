@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Nozegando · Tavoli in discoteca a Madrid",
+    "description": "Dicci data, budget e quanti siete: troviamo la serata giusta a Madrid e il PR ti conferma il tavolo."
+  },
+  "nav": {
+    "howItWorks": "Come funziona",
+    "forVenues": "Per discoteche e PR",
+    "language": "Lingua"
+  },
+  "hero": {
+    "eyebrow": "Madrid · tavoli e privé",
+    "title": "Il tavolo giusto, stasera, in due minuti.",
+    "subtitle": "Scrivi quanti siete, il budget e la musica che vi piace. Ti proponiamo le serate con tavoli disponibili e il PR ti conferma la prenotazione.",
+    "cta": "Scopri come funziona",
+    "soon": "La chat arriva a breve."
+  },
+  "how": {
+    "title": "Come funziona",
+    "steps": [
+      { "title": "Chiedi in chat", "text": "«Sabato siamo in 6, 500 €, reggaeton». In italiano, spagnolo o inglese." },
+      { "title": "Scegli la serata", "text": "Ricevi fino a 3 proposte con tipo di tavolo, prezzo e consumazione minima." },
+      { "title": "Il PR conferma", "text": "La richiesta va direttamente al PR del locale. Ricevi la conferma sul telefono." }
+    ]
+  },
+  "features": {
+    "title": "Perché è diverso",
+    "items": [
+      { "title": "Veloce", "text": "Niente siti lenti né dieci chat WhatsApp: una sola conversazione." },
+      { "title": "Prezzi chiari", "text": "Prezzo del tavolo e consumazione minima prima di prenotare." },
+      { "title": "Serate vere", "text": "Le serate le pubblicano le discoteche stesse, con i tavoli che hanno davvero." },
+      { "title": "Tre lingue", "text": "Pensata per chi vive a Madrid, per gli Erasmus e per chi è di passaggio." }
+    ]
+  },
+  "venues": {
+    "title": "Sei una discoteca o un PR?",
+    "text": "Pubblica serate, tavoli e prezzi in pochi minuti e ricevi richieste già complete: persone, budget, orario di arrivo e contatto.",
+    "points": [
+      "Pannello per le serate, i tavoli e i PR",
+      "Richieste in arrivo con accetta, rifiuta o proponi alternativa",
+      "Elenco delle prenotazioni per serata, pronto alla porta"
+    ],
+    "soon": "Apertura del pannello a breve."
+  },
+  "footer": {
+    "tagline": "Nozegando · Madrid",
+    "age": "Riservato ai maggiorenni. Bevi responsabilmente."
+  }
+}

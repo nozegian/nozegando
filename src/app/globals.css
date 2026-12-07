@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0b0a10;
+  --color-night-soft: #16141f;
+  --color-line: #2a2638;
+  --color-ink: #f4f2f8;
+  --color-muted: #a59fb8;
+  --color-accent: #c9a2ff;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+}

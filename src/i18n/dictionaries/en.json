@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Nozegando · Club tables in Madrid",
+    "description": "Tell us the day, your budget and how many you are: we find the right night out in Madrid and the promoter confirms your table."
+  },
+  "nav": {
+    "howItWorks": "How it works",
+    "forVenues": "For clubs and promoters",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "Madrid · tables and VIP",
+    "title": "The table you want, tonight, in two minutes.",
+    "subtitle": "Tell us how many you are, your budget and the music you like. We show you nights with tables available and the promoter confirms your booking.",
+    "cta": "See how it works",
+    "soon": "Chat coming soon."
+  },
+  "how": {
+    "title": "How it works",
+    "steps": [
+      { "title": "Ask in the chat", "text": "“Saturday, 6 of us, €500, reggaeton.” In English, Spanish or Italian." },
+      { "title": "Pick your night", "text": "Get up to 3 options with table type, price and minimum spend." },
+      { "title": "The promoter confirms", "text": "Your request goes straight to the club's promoter. You get the confirmation on your phone." }
+    ]
+  },
+  "features": {
+    "title": "Why it's different",
+    "items": [
+      { "title": "Fast", "text": "No slow websites, no ten WhatsApp chats: one conversation." },
+      { "title": "Clear prices", "text": "Table price and minimum spend before you book." },
+      { "title": "Real nights", "text": "Published by the clubs themselves, with the tables they actually have." },
+      { "title": "Three languages", "text": "For people living in Madrid, Erasmus students and visitors." }
+    ]
+  },
+  "venues": {
+    "title": "Are you a club or a promoter?",
+    "text": "Publish nights, tables and prices in minutes and get complete requests: group size, budget, arrival time and contact.",
+    "points": [
+      "Dashboard for nights, tables and promoters",
+      "Incoming requests with accept, decline or suggest an alternative",
+      "Bookings list per night, ready for the door"
+    ],
+    "soon": "Dashboard opening soon."
+  },
+  "footer": {
+    "tagline": "Nozegando · Madrid",
+    "age": "Over 18s only. Please drink responsibly."
+  }
+}
