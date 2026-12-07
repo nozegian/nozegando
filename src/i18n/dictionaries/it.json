@@ -10,7 +10,8 @@
     "login": "Accedi",
     "account": "Il mio account",
     "logout": "Esci",
-    "home": "Home"
+    "home": "Home",
+    "notifications": "Notifiche"
   },
   "hero": {
     "eyebrow": "Madrid · tavoli e privé",
@@ -421,6 +422,39 @@
       "rejected": "Non disponibile",
       "cancelled": "Annullata",
       "expired": "Nessuna risposta in tempo"
+    }
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "empty": "Non hai ancora notifiche.",
+    "unread": "nuove",
+    "open": "Vedi",
+    "fallback": "Ci sono novità su una richiesta.",
+    "messages": {
+      "booking.new": "Nuova richiesta di tavolo: {guests} persone a {venue}, {date}.",
+      "booking.accepted": "Il cliente ha accettato la tua alternativa a {venue}, {date}.",
+      "booking.cancelled": "Il cliente ha annullato la richiesta a {venue}, {date}.",
+      "booking.confirmed": "Tavolo confermato a {venue}, {date}!",
+      "booking.rejected": "Il PR non ha potuto confermare il tavolo a {venue}, {date}.",
+      "booking.alternative_proposed": "Il PR ti propone un altro tavolo a {venue}, {date}. Guarda e decidi.",
+      "booking.expired": "Nessuno ha risposto in tempo alla tua richiesta a {venue}, {date}. Prova un'altra serata.",
+      "inquiry.new": "Nuova richiesta generica: {guests} persone a {venue}, {date}.",
+      "inquiry.accepted": "Il cliente ha accettato la tua offerta a {venue}, {date}.",
+      "inquiry.cancelled": "Il cliente ha annullato la richiesta generica a {venue}, {date}.",
+      "inquiry.offered": "Hai ricevuto un'offerta per {venue}, {date}.",
+      "inquiry.rejected": "Nessun tavolo disponibile a {venue}, {date}.",
+      "inquiry.expired": "Nessuno ha risposto in tempo alla tua richiesta a {venue}, {date}."
+    },
+    "push": {
+      "title": "Notifiche su questo dispositivo",
+      "help": "Ricevi un avviso sul telefono o sul computer appena ci sono novità, anche a sito chiuso.",
+      "enable": "Attiva le notifiche",
+      "disable": "Disattiva",
+      "enabled": "Notifiche attive su questo dispositivo.",
+      "denied": "Hai bloccato le notifiche di questo sito: riattivale dalle impostazioni del browser.",
+      "unsupported": "Questo browser non supporta le notifiche.",
+      "ios": "Su iPhone: tocca Condividi e poi «Aggiungi alla schermata Home». Apri Nozegando da lì e attiva le notifiche.",
+      "error": "Non siamo riusciti ad attivarle. Riprova."
     }
   }
 }
