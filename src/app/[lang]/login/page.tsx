@@ -31,7 +31,7 @@ async function LoginPageContent({ params, searchParams }: PageProps<"/[lang]/log
 
 export default function LoginPage(props: PageProps<"/[lang]/login">) {
   return (
-    <PageFrame params={props.params}>
+    <PageFrame>
       <Suspense fallback={<PageLoading />}>
         <LoginPageContent {...props} />
       </Suspense>

@@ -36,7 +36,7 @@ async function NewPromoterPageContent({ params, searchParams }: PageProps<"/[lan
 
 export default function NewPromoterPage(props: PageProps<"/[lang]/promoter/new">) {
   return (
-    <PageFrame params={props.params}>
+    <PageFrame>
       <Suspense fallback={<PageLoading />}>
         <NewPromoterPageContent {...props} />
       </Suspense>

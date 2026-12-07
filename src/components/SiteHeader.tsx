@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { LanguageLinks } from "@/components/LanguageLinks";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -28,7 +29,9 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: Dictionary }) {
         <Suspense fallback={<span className="text-sm text-muted">{t.nav.login}</span>}>
           <AccountLink lang={lang} t={t} />
         </Suspense>
-        <LanguageSwitcher current={lang} label={t.nav.language} />
+        <Suspense fallback={<LanguageLinks current={lang} label={t.nav.language} />}>
+          <LanguageSwitcher current={lang} label={t.nav.language} />
+        </Suspense>
       </div>
     </header>
   );

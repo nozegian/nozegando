@@ -35,7 +35,7 @@ async function NewVenuePageContent({ params, searchParams }: PageProps<"/[lang]/
 
 export default function NewVenuePage(props: PageProps<"/[lang]/venues/new">) {
   return (
-    <PageFrame params={props.params}>
+    <PageFrame>
       <Suspense fallback={<PageLoading />}>
         <NewVenuePageContent {...props} />
       </Suspense>

@@ -57,9 +57,17 @@ async function AccountPageContent({ params, searchParams }: PageProps<"/[lang]/a
               <h3 className="text-sm font-medium text-muted">{t.account.myVenues}</h3>
               <ul className="space-y-2">
                 {venues.map((venue) => (
-                  <li key={venue.id} className="flex items-center justify-between rounded-xl border border-line px-4 py-3">
-                    <span>{venue.name}</span>
-                    <span className="text-sm text-muted">{t.account.status[venue.status]}</span>
+                  <li key={venue.id}>
+                    <Link
+                      href={`/${lang}/venues/${venue.id}`}
+                      className="flex items-center justify-between gap-4 rounded-xl border border-line px-4 py-3 hover:border-ink"
+                    >
+                      <span>
+                        <span className="block">{venue.name}</span>
+                        <span className="block text-sm text-muted">{t.account.status[venue.status]}</span>
+                      </span>
+                      <span className="text-sm font-medium text-accent">{t.account.manage} →</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -69,10 +77,20 @@ async function AccountPageContent({ params, searchParams }: PageProps<"/[lang]/a
           {promoter && (
             <div className="space-y-2">
               <h3 className="text-sm font-medium text-muted">{t.account.myPromoter}</h3>
-              <p className="flex items-center justify-between rounded-xl border border-line px-4 py-3">
-                <span>{promoter.display_name}</span>
-                <span className="text-sm text-muted">{t.account.status[promoter.status]}</span>
-              </p>
+              <div className="space-y-3 rounded-xl border border-line px-4 py-3">
+                <p className="flex items-center justify-between gap-4">
+                  <span>{promoter.display_name}</span>
+                  <span className="text-sm text-muted">{t.account.status[promoter.status]}</span>
+                </p>
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">{t.account.prCode}</p>
+                  <code className="block select-all break-all rounded-lg bg-night-soft px-3 py-2 text-sm">{promoter.id}</code>
+                  <p className="text-sm text-muted">{t.account.prCodeHelp}</p>
+                </div>
+                {promoter.status === "approved" && (
+                  <Link href={`/${lang}/pr`} className={`${secondaryButtonClass} inline-block text-sm`}>{t.account.prPanel}</Link>
+                )}
+              </div>
             </div>
           )}
 
@@ -96,7 +114,7 @@ async function AccountPageContent({ params, searchParams }: PageProps<"/[lang]/a
 
 export default function AccountPage(props: PageProps<"/[lang]/account">) {
   return (
-    <PageFrame params={props.params}>
+    <PageFrame>
       <Suspense fallback={<PageLoading />}>
         <AccountPageContent {...props} />
       </Suspense>

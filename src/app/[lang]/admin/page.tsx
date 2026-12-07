@@ -79,7 +79,7 @@ async function AdminPageContent({ params, searchParams }: PageProps<"/[lang]/adm
 
 export default function AdminPage(props: PageProps<"/[lang]/admin">) {
   return (
-    <PageFrame params={props.params}>
+    <PageFrame>
       <Suspense fallback={<PageLoading />}>
         <AdminPageContent {...props} />
       </Suspense>
