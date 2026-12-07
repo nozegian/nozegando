@@ -17,6 +17,7 @@ async function LoginPageContent({ params, searchParams }: PageProps<"/[lang]/log
         {query.sent && <Notice tone="ok">{t.auth.sent}</Notice>}
         {error === "email" && <Notice tone="error">{t.auth.errorEmail}</Notice>}
         {error === "send" && <Notice tone="error">{t.auth.errorSend}</Notice>}
+        {error === "rate" && <Notice tone="error">{t.auth.errorRate}</Notice>}
         {error === "link" && <Notice tone="error">{t.auth.errorLink}</Notice>}
         <form action={sendLoginLink.bind(null, lang)} className="space-y-5">
           <input type="hidden" name="next" value={next} />

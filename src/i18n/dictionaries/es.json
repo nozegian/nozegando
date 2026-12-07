@@ -79,7 +79,8 @@
     "sent": "¡Listo! Revisa tu correo y abre el enlace que te hemos enviado.",
     "errorEmail": "Escribe un email válido.",
     "errorSend": "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
-    "errorLink": "El enlace no es válido o ha caducado. Pide uno nuevo."
+    "errorLink": "El enlace no es válido o ha caducado. Pide uno nuevo.",
+    "errorRate": "Se han enviado demasiados emails de acceso en la última hora. Inténtalo más tarde: el límite se reinicia cada hora."
   },
   "account": {
     "title": "Mi cuenta",

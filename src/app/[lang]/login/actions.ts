@@ -27,8 +27,9 @@ export async function sendLoginLink(langArg: string, form: FormData) {
   });
 
   if (error) {
-    console.error("signInWithOtp failed", error.message);
-    redirect(`${back}&error=send`);
+    console.error("signInWithOtp failed", error.code, error.message);
+    const rateLimited = error.status === 429 || error.code?.startsWith("over_");
+    redirect(`${back}&error=${rateLimited ? "rate" : "send"}`);
   }
   redirect(`${back}&sent=1`);
 }

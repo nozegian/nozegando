@@ -79,7 +79,8 @@
     "sent": "Done! Check your inbox and open the link we sent you.",
     "errorEmail": "Enter a valid email address.",
     "errorSend": "We couldn't send the email. Please try again in a few minutes.",
-    "errorLink": "The link is invalid or has expired. Request a new one."
+    "errorLink": "The link is invalid or has expired. Request a new one.",
+    "errorRate": "Too many login emails were sent in the last hour. Please try again later: the limit resets every hour."
   },
   "account": {
     "title": "My account",
