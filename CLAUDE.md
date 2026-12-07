@@ -20,6 +20,7 @@ Clubs publish nights, tables and prices; table requests go to the club's promote
 - The chatbot only proposes nights and tables that exist in the database; it never invents venues, prices or availability.
 - Only the promoter confirms a booking; the app never promises availability.
 - Over-18 only.
+- A promoter has 3 hours to answer a request (1 hour if the night starts within 24 hours); then it expires.
 
 ## Commands
 - `npm run dev` — local server

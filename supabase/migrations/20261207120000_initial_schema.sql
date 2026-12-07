@@ -307,9 +307,9 @@ begin
   new.alternative_table_type_id := null;
   new.promoter_message := null;
   new.responded_at := null;
-  -- Promoters get 30 minutes, or 10 when the night starts within 24 hours.
+  -- Promoters get 3 hours, or 1 hour when the night starts within 24 hours.
   new.expires_at := now() + case when ev.starts_at < now() + interval '24 hours'
-                                 then interval '10 minutes' else interval '30 minutes' end;
+                                 then interval '1 hour' else interval '3 hours' end;
   new.created_at := now();
   return new;
 end;
