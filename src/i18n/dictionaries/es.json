@@ -10,7 +10,8 @@
     "login": "Entrar",
     "account": "Mi cuenta",
     "logout": "Salir",
-    "home": "Inicio"
+    "home": "Inicio",
+    "notifications": "Notificaciones"
   },
   "hero": {
     "eyebrow": "Madrid · mesas y reservados",
@@ -421,6 +422,39 @@
       "rejected": "No disponible",
       "cancelled": "Cancelada",
       "expired": "Sin respuesta a tiempo"
+    }
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "empty": "Todavía no tienes notificaciones.",
+    "unread": "nuevas",
+    "open": "Ver",
+    "fallback": "Hay novedades en una solicitud.",
+    "messages": {
+      "booking.new": "Nueva solicitud de mesa: {guests} personas en {venue}, {date}.",
+      "booking.accepted": "El cliente ha aceptado tu alternativa en {venue}, {date}.",
+      "booking.cancelled": "El cliente ha cancelado su solicitud en {venue}, {date}.",
+      "booking.confirmed": "¡Mesa confirmada en {venue}, {date}!",
+      "booking.rejected": "El RRPP no ha podido confirmar tu mesa en {venue}, {date}.",
+      "booking.alternative_proposed": "El RRPP te propone otra mesa en {venue}, {date}. Míralo y decide.",
+      "booking.expired": "Nadie respondió a tiempo a tu solicitud en {venue}, {date}. Prueba otra noche.",
+      "inquiry.new": "Nueva solicitud general: {guests} personas en {venue}, {date}.",
+      "inquiry.accepted": "El cliente ha aceptado tu oferta en {venue}, {date}.",
+      "inquiry.cancelled": "El cliente ha cancelado su solicitud general en {venue}, {date}.",
+      "inquiry.offered": "Tienes una oferta para {venue}, {date}.",
+      "inquiry.rejected": "No hay mesas disponibles en {venue}, {date}.",
+      "inquiry.expired": "Nadie respondió a tiempo a tu solicitud en {venue}, {date}."
+    },
+    "push": {
+      "title": "Avisos en este dispositivo",
+      "help": "Recibe un aviso en el móvil o en el ordenador en cuanto haya novedades, aunque la web esté cerrada.",
+      "enable": "Activar avisos",
+      "disable": "Desactivar",
+      "enabled": "Avisos activados en este dispositivo.",
+      "denied": "Has bloqueado los avisos de esta web: vuelve a permitirlos en los ajustes del navegador.",
+      "unsupported": "Este navegador no admite avisos.",
+      "ios": "En iPhone: toca Compartir y luego «Añadir a pantalla de inicio». Abre Nozegando desde ahí y activa los avisos.",
+      "error": "No hemos podido activarlos. Inténtalo de nuevo."
     }
   }
 }

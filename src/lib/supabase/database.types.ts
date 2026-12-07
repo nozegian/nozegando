@@ -186,6 +186,60 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          area: string
+          created_at: string
+          guests: number | null
+          id: string
+          kind: string
+          night_date: string | null
+          night_name: string | null
+          read_at: string | null
+          request_id: string
+          status: string
+          user_id: string
+          venue_name: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          created_at?: string
+          guests?: number | null
+          id?: string
+          kind: string
+          night_date?: string | null
+          night_name?: string | null
+          read_at?: string | null
+          request_id: string
+          status: string
+          user_id: string
+          venue_name?: string | null
+        }
+        Update: {
+          area?: string
+          created_at?: string
+          guests?: number | null
+          id?: string
+          kind?: string
+          night_date?: string | null
+          night_name?: string | null
+          read_at?: string | null
+          request_id?: string
+          status?: string
+          user_id?: string
+          venue_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           birth_date: string | null
@@ -248,6 +302,39 @@ export type Database = {
             foreignKeyName: "promoters_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          p256dh: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -485,6 +572,10 @@ export type Database = {
     Functions: {
       can_manage_venue: { Args: { target: string }; Returns: boolean }
       consume_chat_quota: { Args: Record<PropertyKey, never>; Returns: boolean }
+      delete_push_subscription: {
+        Args: { p_endpoint: string }
+        Returns: undefined
+      }
       event_is_public: { Args: { target: string }; Returns: boolean }
       expire_overdue_bookings: {
         Args: Record<PropertyKey, never>
@@ -492,8 +583,16 @@ export type Database = {
       }
       inquiry_night_start: { Args: { night: string }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      mark_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       my_promoter_id: { Args: Record<PropertyKey, never>; Returns: string }
       owns_venue: { Args: { target: string }; Returns: boolean }
+      remove_push_subscriptions: {
+        Args: { endpoints: string[]; secret: string }
+        Returns: number
+      }
       respond_to_booking: {
         Args: {
           action: string
@@ -560,6 +659,10 @@ export type Database = {
         }
       }
       tables_available: { Args: { target: string }; Returns: number }
+      save_push_subscription: {
+        Args: { p_auth: string; p_endpoint: string; p_p256dh: string }
+        Returns: undefined
+      }
       update_my_booking: {
         Args: { action: string; request_id: string }
         Returns: {

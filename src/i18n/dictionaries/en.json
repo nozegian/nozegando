@@ -10,7 +10,8 @@
     "login": "Log in",
     "account": "My account",
     "logout": "Log out",
-    "home": "Home"
+    "home": "Home",
+    "notifications": "Notifications"
   },
   "hero": {
     "eyebrow": "Madrid · tables and VIP",
@@ -421,6 +422,39 @@
       "rejected": "Not available",
       "cancelled": "Cancelled",
       "expired": "No answer in time"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "unread": "new",
+    "open": "View",
+    "fallback": "There is news about a request.",
+    "messages": {
+      "booking.new": "New table request: {guests} people at {venue}, {date}.",
+      "booking.accepted": "The guest accepted your alternative at {venue}, {date}.",
+      "booking.cancelled": "The guest cancelled their request at {venue}, {date}.",
+      "booking.confirmed": "Table confirmed at {venue}, {date}!",
+      "booking.rejected": "The promoter couldn't confirm your table at {venue}, {date}.",
+      "booking.alternative_proposed": "The promoter suggests another table at {venue}, {date}. Have a look and decide.",
+      "booking.expired": "Nobody answered your request at {venue}, {date} in time. Try another night.",
+      "inquiry.new": "New general request: {guests} people at {venue}, {date}.",
+      "inquiry.accepted": "The guest accepted your offer at {venue}, {date}.",
+      "inquiry.cancelled": "The guest cancelled their general request at {venue}, {date}.",
+      "inquiry.offered": "You have an offer for {venue}, {date}.",
+      "inquiry.rejected": "No tables available at {venue}, {date}.",
+      "inquiry.expired": "Nobody answered your request at {venue}, {date} in time."
+    },
+    "push": {
+      "title": "Alerts on this device",
+      "help": "Get an alert on your phone or computer as soon as there's news, even with the site closed.",
+      "enable": "Turn on alerts",
+      "disable": "Turn off",
+      "enabled": "Alerts are on for this device.",
+      "denied": "You blocked alerts for this site: allow them again in your browser settings.",
+      "unsupported": "This browser doesn't support alerts.",
+      "ios": "On iPhone: tap Share, then \"Add to Home Screen\". Open Nozegando from there and turn on alerts.",
+      "error": "We couldn't turn them on. Please try again."
     }
   }
 }

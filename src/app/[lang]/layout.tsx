@@ -18,6 +18,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     alternates: {
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
     },
+    // Installable on the Home Screen (the manifest is src/app/manifest.ts).
+    icons: { apple: "/pwa/apple-180.png" },
+    appleWebApp: { capable: true, title: "Nozegando", statusBarStyle: "black-translucent" },
   };
 }
 

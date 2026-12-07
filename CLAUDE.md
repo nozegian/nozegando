@@ -10,6 +10,7 @@ Clubs publish nights, tables and prices; table requests go to the club's promote
 - Next.js 16 App Router + TypeScript + Tailwind CSS 4, `src/` layout. Middleware is called Proxy (`src/proxy.ts`).
 - Supabase (Postgres + auth, migrations in `supabase/migrations`), Claude API for the chatbot (`src/app/api/chat/route.ts`, tools in `src/lib/chat/`), Vercel hosting. Stripe in a later phase.
 - The chatbot needs `ANTHROPIC_API_KEY` as a server-side environment variable (Vercel). Never commit it.
+- Notifications: database triggers write `notifications` rows on every request change (the bell, `/[lang]/notifications`). The site is an installable PWA (`src/app/manifest.ts`, `public/sw.js`, icons in `src/app/pwa/`). For web push, pg_net posts each new notification to `/api/push` when the Vault secrets `push_webhook_url` and `push_webhook_secret` exist; the route needs `VAPID_PRIVATE_KEY` and `PUSH_WEBHOOK_SECRET` (server-only, Vercel) and `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (in `.env`).
 
 ## Languages
 - Locales: `es` (default), `it`, `en` — see `src/i18n/config.ts`.
