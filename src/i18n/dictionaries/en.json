@@ -73,14 +73,21 @@
   },
   "auth": {
     "title": "Log in or sign up",
-    "intro": "We'll email you a link: open it on this device to get in. If it's your first time, your account is created automatically.",
+    "intro": "We'll email you a 6-digit code. If it's your first time, your account is created automatically.",
     "email": "Email",
-    "submit": "Send me the link",
-    "sent": "Done! Check your inbox and open the link we sent you.",
+    "submit": "Send me the code",
     "errorEmail": "Enter a valid email address.",
     "errorSend": "We couldn't send the email. Please try again in a few minutes.",
-    "errorLink": "The link is invalid or has expired. Request a new one.",
-    "errorRate": "Too many login emails were sent in the last hour. Please try again later: the limit resets every hour."
+    "errorLink": "The link is invalid or has expired. Ask for a new code.",
+    "errorRate": "Too many login emails were sent in the last hour. Please try again later: the limit resets every hour.",
+    "sentTo": "We sent a code to",
+    "code": "Code",
+    "codeHelp": "Can't find it? Check your spam folder. You can also log in with the link in the email, opened on this device.",
+    "verify": "Log in",
+    "resend": "Send a new code",
+    "changeEmail": "Use another email",
+    "errorCode": "The code is wrong or has expired. Check it or ask for a new one.",
+    "errorExpired": "Too much time has passed: enter your email again."
   },
   "account": {
     "title": "My account",

@@ -73,14 +73,21 @@
   },
   "auth": {
     "title": "Accedi o registrati",
-    "intro": "Ti mandiamo un link via email: aprilo da questo dispositivo per entrare. Se è la prima volta, l'account si crea da solo.",
+    "intro": "Ti mandiamo via email un codice di 6 cifre. Se è la prima volta, l'account si crea da solo.",
     "email": "Email",
-    "submit": "Inviami il link",
-    "sent": "Fatto! Controlla la posta e apri il link che ti abbiamo inviato.",
+    "submit": "Inviami il codice",
     "errorEmail": "Scrivi un indirizzo email valido.",
     "errorSend": "Non siamo riusciti a inviare l'email. Riprova tra qualche minuto.",
-    "errorLink": "Il link non è valido o è scaduto. Richiedine uno nuovo.",
-    "errorRate": "Troppe email di accesso inviate nell'ultima ora. Riprova tra un po': il limite si azzera ogni ora."
+    "errorLink": "Il link non è valido o è scaduto. Richiedi un nuovo codice.",
+    "errorRate": "Troppe email di accesso inviate nell'ultima ora. Riprova tra un po': il limite si azzera ogni ora.",
+    "sentTo": "Ti abbiamo inviato un codice a",
+    "code": "Codice",
+    "codeHelp": "Se non lo trovi, guarda nella cartella spam. Puoi anche entrare con il link dell'email, aprendolo da questo dispositivo.",
+    "verify": "Entra",
+    "resend": "Inviami un nuovo codice",
+    "changeEmail": "Usa un'altra email",
+    "errorCode": "Il codice non è corretto o è scaduto. Controlla o richiedine uno nuovo.",
+    "errorExpired": "È passato troppo tempo: scrivi di nuovo la tua email."
   },
   "account": {
     "title": "Il mio account",

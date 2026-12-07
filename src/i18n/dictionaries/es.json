@@ -73,14 +73,21 @@
   },
   "auth": {
     "title": "Entra o regístrate",
-    "intro": "Te enviamos un enlace por email: ábrelo desde este dispositivo para entrar. Si es la primera vez, la cuenta se crea sola.",
+    "intro": "Te enviamos por email un código de 6 cifras. Si es tu primera vez, la cuenta se crea sola.",
     "email": "Email",
-    "submit": "Envíame el enlace",
-    "sent": "¡Listo! Revisa tu correo y abre el enlace que te hemos enviado.",
+    "submit": "Enviarme el código",
     "errorEmail": "Escribe un email válido.",
     "errorSend": "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
-    "errorLink": "El enlace no es válido o ha caducado. Pide uno nuevo.",
-    "errorRate": "Se han enviado demasiados emails de acceso en la última hora. Inténtalo más tarde: el límite se reinicia cada hora."
+    "errorLink": "El enlace no es válido o ha caducado. Pide un código nuevo.",
+    "errorRate": "Se han enviado demasiados emails de acceso en la última hora. Inténtalo más tarde: el límite se reinicia cada hora.",
+    "sentTo": "Te hemos enviado un código a",
+    "code": "Código",
+    "codeHelp": "Si no lo ves, mira en la carpeta de spam. También puedes entrar con el enlace del email, abriéndolo en este dispositivo.",
+    "verify": "Entrar",
+    "resend": "Enviar un código nuevo",
+    "changeEmail": "Usar otro email",
+    "errorCode": "El código no es correcto o ha caducado. Revísalo o pide uno nuevo.",
+    "errorExpired": "Ha pasado demasiado tiempo: vuelve a escribir tu email."
   },
   "account": {
     "title": "Mi cuenta",
